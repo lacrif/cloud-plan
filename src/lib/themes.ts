@@ -1,6 +1,6 @@
-/** Palettes proposées dans le menu burger (variables CSS dans index.css, sélecteur `[data-theme]`). « default » = orange sur noir et blanc. */
+/** Palettes proposées dans le menu burger (variables CSS dans index.css, sélecteur `[data-theme]`). « default » = « Orange », orange sur noir et blanc. */
 export const PALETTES = [
-  { id: 'default', label: 'Cloud Plan', color: '#FF7900' },
+  { id: 'default', label: 'Orange', color: '#FF7900' },
   { id: 'solarized', label: 'Solarized', color: '#268bd2' },
   { id: 'dracula', label: 'Dracula', color: '#bd93f9' },
   { id: 'nord', label: 'Nord', color: '#88c0d0' },
