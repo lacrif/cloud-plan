@@ -34,11 +34,16 @@ docker build -t cloud-plan .
 docker run --rm -p 8080:8080 cloud-plan
 ```
 
-## GitHub Pages
+## Vercel
 
-Le workflow [pages.yml](.github/workflows/pages.yml) publie le site, avec les données de démonstration, à chaque push sur `main` :
-<https://lacrif.github.io/cloud-plan/>. Le site utilise une base relative et un routage par fragment (`#/upload`), il fonctionne
-donc sous ce préfixe.
+Le site, avec l’exemple embarqué, est déployé par l’intégration Git de Vercel (aucun workflow) :
+
+- **Production** : chaque push sur `main` met à jour <https://cloud-plan.vercel.app/> ;
+- **Preview** : chaque pull request et chaque branche reçoit sa propre URL, dont le lien est commenté sur la PR par Vercel.
+
+Vercel détecte Vite (`npm run build`, dossier `dist`). Le site utilise une base relative et un routage par fragment (`#/upload`).
+Par défaut, la protection Vercel Authentication demande une connexion Vercel pour voir les previews ; elle se règle dans
+Project Settings > Deployment Protection.
 
 ## Release
 
