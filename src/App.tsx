@@ -100,7 +100,7 @@ export default function App() {
     <>
       {/* La recherche du bandeau ne sert que dans l'aperçu d'un rapport chargé. */}
       <Header search={route !== RAW && route !== UPLOAD && report && report.changes.length > 0 ? { query, onQuery: setQuery } : undefined} />
-      <main className="mx-auto max-w-[96rem] space-y-6 px-4 py-5 sm:px-10 sm:py-8">
+      <main className="mx-auto max-w-[96rem] space-y-6 px-4 pb-5 pt-1 sm:px-10 sm:pb-8 sm:pt-2">
         {route === UPLOAD ? <LoadReport onLoad={load} /> : (
           <>
             {error && !report ? <p className="text-sm text-muted-foreground">No report served with the site ({error}): <a className="underline" href={href(UPLOAD)}>load one</a>.</p>
