@@ -22,6 +22,11 @@ export async function loadTerraformSample(): Promise<WhatIfReport> {
   return parseReport(JSON.stringify((await import('../../sample/terraform-plan.json')).default))
 }
 
+/** Exemple de plan Terraform AWS embarqué (sample/terraform-plan-aws.json), chargé à la demande. */
+export async function loadAwsSample(): Promise<WhatIfReport> {
+  return parseReport(JSON.stringify((await import('../../sample/terraform-plan-aws.json')).default))
+}
+
 /** Rapport servi avec le site (data/whatif.json), à défaut l'exemple embarqué. */
 export async function loadReport(): Promise<{ report: WhatIfReport; sample: boolean }> {
   try {

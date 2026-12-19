@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { loadReportFromUrl, loadSample, loadTerraformSample, parseReport } from '@/lib/data'
+import { loadAwsSample, loadReportFromUrl, loadSample, loadTerraformSample, parseReport } from '@/lib/data'
 import type { WhatIfReport } from '@/types'
 
 type Mode = 'paste' | 'file' | 'url' | 'demo'
@@ -62,6 +62,7 @@ export function LoadReport({ onLoad }: { onLoad: (r: WhatIfReport) => void }) {
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm text-muted-foreground">Load an example:</span>
           <Button size="sm" disabled={busy} onClick={() => void run(loadTerraformSample)}>Load Terraform plan</Button>
+          <Button size="sm" disabled={busy} onClick={() => void run(loadAwsSample)}>Load AWS plan</Button>
           <Button size="sm" disabled={busy} onClick={() => void run(loadSample)}>Load what-if</Button>
         </div>
       )}
