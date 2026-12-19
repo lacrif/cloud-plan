@@ -44,3 +44,11 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      # Synchronise le README avec l’« Repository overview » de Docker Hub.
+      - uses: peter-evans/dockerhub-description@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: ${{ env.IMAGE }}
+          short-description: Visualise le what-if Azure ou le plan Terraform d'un déploiement.
+          readme-filepath: ./README.md
