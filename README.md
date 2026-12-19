@@ -50,17 +50,6 @@ Images sur Docker Hub (`lacrif/cloud-plan`) : `edge` à chaque push sur `main`
 ([docker-publish.yml](.github/workflows/docker-publish.yml), qui synchronise aussi ce README avec la page Docker Hub),
 `X.Y.Z`, `X.Y`, `X` et `latest` à chaque release.
 
-## Release
-
-Automatique : à chaque push sur `main`, [semantic-release](https://github.com/semantic-release/semantic-release)
-([release.yml](.github/workflows/release.yml)) crée si besoin le tag `vX.Y.Z`, la release GitHub et l’image Docker,
-d’après les [commits](CONTRIBUTING.md#commits). Secrets du dépôt (Settings > Secrets and variables > Actions) :
-
-| Secret | Rôle |
-| --- | --- |
-| `DOCKERHUB_USERNAME` | compte ou organisation Docker Hub |
-| `DOCKERHUB_TOKEN` | jeton d’accès Docker Hub (lecture et écriture) |
-
 ## Thème
 
 Le thème est celui de shadcn : des variables CSS dans [src/index.css](src/index.css), un bloc `:root` (mode jour) et un bloc
