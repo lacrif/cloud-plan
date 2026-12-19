@@ -1,7 +1,5 @@
 # cloud-plan
 
-[![pipeline status](https://gitlab.tech.orange/m2c-azure-falco/cloud-plan/badges/main/pipeline.svg)](https://gitlab.tech.orange/m2c-azure-falco/cloud-plan/-/pipelines)
-
 Site qui affiche le what-if d'un déploiement : une liste de ressources en accordéons, vue avant → après,
 calculée depuis le JSON d'`az deployment group what-if -o json` (`data/whatif.json`, format :
 [src/types.ts](src/types.ts)), collé, téléversé ou chargé par lien
@@ -23,8 +21,37 @@ npm run dev
 
 ## Contrôles
 
-`npm run build` (TypeScript + Vite), `npm run lint` (oxlint). La CI ajoute yamllint, markdownlint
-et la détection de secrets.
+`npm run build` (TypeScript + Vite), `npm run lint` (oxlint). La CI GitHub Actions
+([.github/workflows/ci.yml](.github/workflows/ci.yml)), sur chaque pull request et chaque push sur `main`, ajoute yamllint,
+markdownlint, le build de l’image Docker et la détection de secrets (gitleaks).
+
+## Image Docker
+
+Le [Dockerfile](Dockerfile) construit le site (avec les données de démonstration) et le sert avec nginx sur le port 8080 :
+
+```bash
+docker build -t cloud-plan .
+docker run --rm -p 8080:8080 cloud-plan
+```
+
+## Release
+
+Une release se crée en poussant un tag `vX.Y.Z` sur `main` :
+
+```bash
+git tag v1.2.3 && git push origin v1.2.3
+```
+
+Le workflow [release.yml](.github/workflows/release.yml) crée alors la release GitHub, dont les notes sont générées
+automatiquement par GitHub (catégories selon les étiquettes des pull requests : [.github/release.yml](.github/release.yml)),
+et publie l’image sur Docker Hub : `<utilisateur>/cloud-plan` avec les tags `X.Y.Z`, `X.Y`, `X` et `latest`.
+
+Secrets du dépôt à créer (Settings > Secrets and variables > Actions) :
+
+| Secret | Rôle |
+| --- | --- |
+| `DOCKERHUB_USERNAME` | compte ou organisation Docker Hub |
+| `DOCKERHUB_TOKEN` | jeton d’accès Docker Hub (droits lecture et écriture) |
 
 ## Thème
 
@@ -34,7 +61,7 @@ ui.shadcn.com convient) : `--primary` et `--primary-foreground` pour la couleur 
 du haut a ses propres variables, `--header` et `--header-foreground` (noir et blanc par défaut). Les teintes des badges
 Created / Modified / Deleted sont fixes.
 
-Titre et logo se règlent au build, par variables d'environnement (variables CI/CD GitLab, ou fichier `.env.local`) :
+Titre et logo se règlent au build, par variables d'environnement (variables d’environnement du build, ou fichier `.env.local`) :
 
 | Variable | Rôle | Défaut |
 | --- | --- | --- |

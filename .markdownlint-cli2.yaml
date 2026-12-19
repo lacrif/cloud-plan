@@ -1,5 +1,5 @@
 # Configuration de markdownlint-cli2 (job lint-markdown), identique dans tous
-# les dépôts Eligibilité.
+# les dépôts.
 config:
   default: true
   # Longueur des lignes : non contrôlée (tableaux, liens, descriptions).
@@ -11,7 +11,7 @@ config:
 globs:
   - "**/*.md"
 ignores:
-  # Généré par semantic-release.
+  # Réservé à un éventuel changelog.
   - CHANGELOG.md
   - ".claude/**"
   - "**/node_modules/**"

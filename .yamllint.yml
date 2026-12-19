@@ -1,4 +1,4 @@
-# Configuration de yamllint (job lint-ci), identique dans tous les dépôts Eligibilité.
+# Configuration de yamllint (job lint-ci), identique dans tous les dépôts.
 extends: default
 # Fichiers ignorés par git (node_modules, dist...).
 ignore-from-file: .gitignore
@@ -10,3 +10,6 @@ rules:
   document-start: disable
   line-length:
     max: 200
+  # La clé on: des workflows GitHub Actions n’est pas un booléen.
+  truthy:
+    check-keys: false

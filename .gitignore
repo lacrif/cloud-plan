@@ -3,5 +3,3 @@ node_modules/
 dist/
 public/data/
 
-# Rapports des analyseurs de sécurité
-gl-*.json

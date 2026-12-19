@@ -1,6 +1,6 @@
 import { useCallback, useSyncExternalStore } from 'react'
 
-// Routage par fragment (#/raw, #/upload ; toute autre valeur affiche l'aperçu) : le site est servi sous un préfixe GitLab Pages
+// Routage par fragment (#/raw, #/upload ; toute autre valeur affiche l'aperçu) : le site est servi sous un préfixe
 // variable et sans règle de réécriture, un chemin classique n'y survivrait pas à un rechargement.
 const read = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/')[0]
 
