@@ -4,6 +4,7 @@
 [![Release](https://github.com/lacrif/cloud-plan/actions/workflows/release.yml/badge.svg)](https://github.com/lacrif/cloud-plan/actions/workflows/release.yml)
 [![Dernière release](https://img.shields.io/github/v/release/lacrif/cloud-plan)](https://github.com/lacrif/cloud-plan/releases)
 [![Docker Hub](https://img.shields.io/docker/v/lacrif/cloud-plan?sort=semver&label=docker)](https://hub.docker.com/r/lacrif/cloud-plan)
+[![Licence MIT](https://img.shields.io/github/license/lacrif/cloud-plan)](LICENSE)
 [![Vercel](https://img.shields.io/badge/d%C3%A9mo-Vercel-black?logo=vercel)](https://cloud-plan.vercel.app/)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg)](https://www.conventionalcommits.org)
 
