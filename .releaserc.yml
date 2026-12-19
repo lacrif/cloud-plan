@@ -1,0 +1,51 @@
+---
+# Numéro de version et notes de release générés depuis les commits
+# (semantic-release). Utilisation : CONTRIBUTING.md.
+branches:
+  - main
+tagFormat: "v${version}"
+
+# preset, presetConfig et releaseRules restent au premier niveau : le job
+# d'aperçu remplace la liste des plugins, mais garde ces réglages.
+preset: conventionalcommits
+
+# En plus des règles du preset (feat, fix, perf). La règle breaking est
+# nécessaire : sans elle, un "refactor!" ne donnerait qu'un correctif.
+releaseRules:
+  - breaking: true
+    release: major
+  - type: refactor
+    release: patch
+  - type: revert
+    release: patch
+
+presetConfig:
+  types:
+    - {type: feat, section: Ajouté}
+    - {type: refactor, section: Modifié}
+    - {type: perf, section: Modifié}
+    - {type: fix, section: Corrigé}
+    - {type: revert, section: Retiré}
+    - {type: docs, hidden: true}
+    - {type: ci, hidden: true}
+    - {type: chore, hidden: true}
+    - {type: build, hidden: true}
+    - {type: style, hidden: true}
+    - {type: test, hidden: true}
+
+plugins:
+  - "@semantic-release/commit-analyzer"
+  - "@semantic-release/release-notes-generator"
+  - - "@semantic-release/changelog"
+    - changelogTitle: "# Changelog"
+  # Commite CHANGELOG.md sur main ; le tag pointe sur ce commit.
+  - - "@semantic-release/git"
+    - assets:
+        - CHANGELOG.md
+      message: "chore(release): ${nextRelease.version} [skip ci]"
+  # Jeton du job : pas de secret à créer. Il ne permet pas de commenter les
+  # merge requests ni d'ouvrir des tickets.
+  - - "@semantic-release/gitlab"
+    - useJobToken: true
+      successCommentCondition: false
+      failCommentCondition: false

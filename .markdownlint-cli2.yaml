@@ -1,0 +1,17 @@
+# Configuration de markdownlint-cli2 (job lint-markdown), identique dans tous
+# les dépôts Eligibilité.
+config:
+  default: true
+  # Longueur des lignes : non contrôlée (tableaux, liens, descriptions).
+  MD013: false
+  # Titres identiques permis sous des sections parentes différentes (un input
+  # et un output de même nom dans un README de module).
+  MD024:
+    siblings_only: true
+globs:
+  - "**/*.md"
+ignores:
+  # Généré par semantic-release.
+  - CHANGELOG.md
+  - ".claude/**"
+  - "**/node_modules/**"

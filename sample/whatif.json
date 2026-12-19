@@ -1,0 +1,2798 @@
+{
+  "status": "Succeeded",
+  "changes": [
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/containerApps/webdev1",
+      "changeType": "Modify",
+      "before": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "LIV07",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": [
+              {
+                "name": "appinsights-cs"
+              }
+            ]
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "webdev1",
+                "image": "crcontosodemodev.azurecr.io/web@sha256:1111a",
+                "resources": {
+                  "cpu": 0.5,
+                  "memory": "1Gi"
+                },
+                "env": [
+                  {
+                    "name": "SPRING_PROFILES_ACTIVE",
+                    "value": "dev"
+                  },
+                  {
+                    "name": "API_BASE_URL",
+                    "value": "https://coreapi-dev1.dev.demo.example.internal"
+                  },
+                  {
+                    "name": "FEATURE_NEW_SEARCH",
+                    "value": "false"
+                  },
+                  {
+                    "name": "LOG_LEVEL",
+                    "value": "INFO"
+                  },
+                  {
+                    "name": "SESSION_TTL_MINUTES",
+                    "value": "30"
+                  },
+                  {
+                    "name": "SESSION_SECRET",
+                    "value": "masked"
+                  },
+                  {
+                    "name": "APPINSIGHTS_CONNECTION_STRING",
+                    "secretRef": "appinsights-cs"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 1,
+              "maxReplicas": 3
+            }
+          }
+        }
+      },
+      "after": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "LIV08",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": [
+              {
+                "name": "appinsights-cs"
+              },
+              {
+                "name": "session-secret",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/kvs-web-session",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev"
+              }
+            ]
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "webdev1",
+                "image": "crcontosodemodev.azurecr.io/web@sha256:2222b",
+                "resources": {
+                  "cpu": 1.0,
+                  "memory": "2Gi"
+                },
+                "env": [
+                  {
+                    "name": "SPRING_PROFILES_ACTIVE",
+                    "value": "dev"
+                  },
+                  {
+                    "name": "API_BASE_URL",
+                    "value": "https://coreapi-dev1.dev.demo.example.internal"
+                  },
+                  {
+                    "name": "FEATURE_NEW_SEARCH",
+                    "value": "true"
+                  },
+                  {
+                    "name": "LOG_LEVEL",
+                    "value": "DEBUG"
+                  },
+                  {
+                    "name": "SESSION_TTL_MINUTES",
+                    "value": "45"
+                  },
+                  {
+                    "name": "CSP_REPORT_URI",
+                    "value": "https://csp.dev.demo.example.internal/report"
+                  },
+                  {
+                    "name": "SESSION_SECRET",
+                    "value": "masked (after)"
+                  },
+                  {
+                    "name": "APPINSIGHTS_CONNECTION_STRING",
+                    "secretRef": "appinsights-cs"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 2,
+              "maxReplicas": 5
+            }
+          }
+        }
+      },
+      "delta": [
+        {
+          "path": "tags",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "livraison",
+              "propertyChangeType": "Modify",
+              "before": "LIV07",
+              "after": "LIV08"
+            }
+          ]
+        },
+        {
+          "path": "properties",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "configuration",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "secrets",
+                  "propertyChangeType": "Array",
+                  "children": [
+                    {
+                      "path": "1",
+                      "propertyChangeType": "Create"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "template",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "containers",
+                  "propertyChangeType": "Array",
+                  "children": [
+                    {
+                      "path": "0",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "image",
+                          "propertyChangeType": "Modify",
+                          "before": "crcontosodemodev.azurecr.io/web@sha256:1111a",
+                          "after": "crcontosodemodev.azurecr.io/web@sha256:2222b"
+                        },
+                        {
+                          "path": "resources",
+                          "propertyChangeType": "Modify",
+                          "children": [
+                            {
+                              "path": "cpu",
+                              "propertyChangeType": "Modify",
+                              "before": 0.5,
+                              "after": 1.0
+                            },
+                            {
+                              "path": "memory",
+                              "propertyChangeType": "Modify",
+                              "before": "1Gi",
+                              "after": "2Gi"
+                            }
+                          ]
+                        },
+                        {
+                          "path": "env",
+                          "propertyChangeType": "Array",
+                          "children": [
+                            {
+                              "path": "2",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "3",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "4",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "5",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "name",
+                                  "propertyChangeType": "Modify"
+                                },
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "6",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "name",
+                                  "propertyChangeType": "Modify"
+                                },
+                                {
+                                  "path": "secretRef",
+                                  "propertyChangeType": "Delete"
+                                },
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Create"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "7",
+                              "propertyChangeType": "Create"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "path": "scale",
+                  "propertyChangeType": "Modify",
+                  "children": [
+                    {
+                      "path": "minReplicas",
+                      "propertyChangeType": "Modify",
+                      "before": 1,
+                      "after": 2
+                    },
+                    {
+                      "path": "maxReplicas",
+                      "propertyChangeType": "Modify",
+                      "before": 3,
+                      "after": 5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/containerApps/webdev2",
+      "changeType": "Modify",
+      "before": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "LIV07",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": [
+              {
+                "name": "appinsights-cs"
+              }
+            ]
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "webdev2",
+                "image": "crcontosodemodev.azurecr.io/web@sha256:1111a",
+                "resources": {
+                  "cpu": 0.5,
+                  "memory": "1Gi"
+                },
+                "env": [
+                  {
+                    "name": "SPRING_PROFILES_ACTIVE",
+                    "value": "dev"
+                  },
+                  {
+                    "name": "API_BASE_URL",
+                    "value": "https://coreapi-dev1.dev.demo.example.internal"
+                  },
+                  {
+                    "name": "FEATURE_NEW_SEARCH",
+                    "value": "false"
+                  },
+                  {
+                    "name": "LOG_LEVEL",
+                    "value": "INFO"
+                  },
+                  {
+                    "name": "SESSION_TTL_MINUTES",
+                    "value": "30"
+                  },
+                  {
+                    "name": "SESSION_SECRET",
+                    "value": "masked"
+                  },
+                  {
+                    "name": "APPINSIGHTS_CONNECTION_STRING",
+                    "secretRef": "appinsights-cs"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 1,
+              "maxReplicas": 3
+            }
+          }
+        }
+      },
+      "after": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "LIV08",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": [
+              {
+                "name": "appinsights-cs"
+              },
+              {
+                "name": "session-secret",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/kvs-web-session",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev"
+              }
+            ]
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "webdev2",
+                "image": "crcontosodemodev.azurecr.io/web@sha256:2222b",
+                "resources": {
+                  "cpu": 1.0,
+                  "memory": "2Gi"
+                },
+                "env": [
+                  {
+                    "name": "SPRING_PROFILES_ACTIVE",
+                    "value": "dev"
+                  },
+                  {
+                    "name": "API_BASE_URL",
+                    "value": "https://coreapi-dev1.dev.demo.example.internal"
+                  },
+                  {
+                    "name": "FEATURE_NEW_SEARCH",
+                    "value": "true"
+                  },
+                  {
+                    "name": "LOG_LEVEL",
+                    "value": "DEBUG"
+                  },
+                  {
+                    "name": "SESSION_TTL_MINUTES",
+                    "value": "45"
+                  },
+                  {
+                    "name": "CSP_REPORT_URI",
+                    "value": "https://csp.dev.demo.example.internal/report"
+                  },
+                  {
+                    "name": "SESSION_SECRET",
+                    "value": "masked (after)"
+                  },
+                  {
+                    "name": "APPINSIGHTS_CONNECTION_STRING",
+                    "secretRef": "appinsights-cs"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 2,
+              "maxReplicas": 5
+            }
+          }
+        }
+      },
+      "delta": [
+        {
+          "path": "tags",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "livraison",
+              "propertyChangeType": "Modify",
+              "before": "LIV07",
+              "after": "LIV08"
+            }
+          ]
+        },
+        {
+          "path": "properties",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "configuration",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "secrets",
+                  "propertyChangeType": "Array",
+                  "children": [
+                    {
+                      "path": "1",
+                      "propertyChangeType": "Create"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "template",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "containers",
+                  "propertyChangeType": "Array",
+                  "children": [
+                    {
+                      "path": "0",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "image",
+                          "propertyChangeType": "Modify",
+                          "before": "crcontosodemodev.azurecr.io/web@sha256:1111a",
+                          "after": "crcontosodemodev.azurecr.io/web@sha256:2222b"
+                        },
+                        {
+                          "path": "resources",
+                          "propertyChangeType": "Modify",
+                          "children": [
+                            {
+                              "path": "cpu",
+                              "propertyChangeType": "Modify",
+                              "before": 0.5,
+                              "after": 1.0
+                            },
+                            {
+                              "path": "memory",
+                              "propertyChangeType": "Modify",
+                              "before": "1Gi",
+                              "after": "2Gi"
+                            }
+                          ]
+                        },
+                        {
+                          "path": "env",
+                          "propertyChangeType": "Array",
+                          "children": [
+                            {
+                              "path": "2",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "3",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "4",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "5",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "name",
+                                  "propertyChangeType": "Modify"
+                                },
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "6",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "name",
+                                  "propertyChangeType": "Modify"
+                                },
+                                {
+                                  "path": "secretRef",
+                                  "propertyChangeType": "Delete"
+                                },
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Create"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "7",
+                              "propertyChangeType": "Create"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "path": "scale",
+                  "propertyChangeType": "Modify",
+                  "children": [
+                    {
+                      "path": "minReplicas",
+                      "propertyChangeType": "Modify",
+                      "before": 1,
+                      "after": 2
+                    },
+                    {
+                      "path": "maxReplicas",
+                      "propertyChangeType": "Modify",
+                      "before": 3,
+                      "after": 5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev",
+      "changeType": "Ignore"
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev",
+      "changeType": "NoChange"
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/containerApps/pilotapidev1",
+      "changeType": "Modify",
+      "before": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "G01R02C01_LIV01",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": [
+              {
+                "name": "pilotapi-old",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/pilotapi-old",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev"
+              },
+              {
+                "name": "redis-url",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/kvs-redis-url",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-redis-dev"
+              },
+              {
+                "name": "same",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/same",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev"
+              }
+            ]
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "pilotapidev1",
+                "image": "crcontosodemodev.azurecr.io/pilotapi@sha256:aaaa",
+                "resources": {
+                  "cpu": 0.5,
+                  "memory": "1Gi"
+                },
+                "env": [
+                  {
+                    "name": "SPRING_PROFILES_ACTIVE",
+                    "value": "prod,basic"
+                  },
+                  {
+                    "name": "LEGACY_BACKEND_URL",
+                    "value": "https://legacy.example/api"
+                  },
+                  {
+                    "name": "API_TOKEN",
+                    "value": "masked (before)"
+                  },
+                  {
+                    "name": "UNCHANGED",
+                    "value": "x"
+                  },
+                  {
+                    "name": "REDIS_TLS",
+                    "value": "true"
+                  },
+                  {
+                    "name": "EXT_SECRET",
+                    "secretRef": "pilotapi-ext-secret"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 1,
+              "maxReplicas": 2
+            }
+          }
+        }
+      },
+      "after": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "G01R02C01_LIV02",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": [
+              {
+                "name": "redis-url",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/kvs-redis-url-v2",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-redis-dev"
+              },
+              {
+                "name": "same",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/same",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev"
+              },
+              {
+                "name": "pilotapi-ext-secret",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/kvs-ext",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev"
+              }
+            ]
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "pilotapidev1",
+                "image": "crcontosodemodev.azurecr.io/pilotapi@sha256:bbbb",
+                "resources": {
+                  "cpu": 0.5,
+                  "memory": "1Gi"
+                },
+                "env": [
+                  {
+                    "name": "SPRING_PROFILES_ACTIVE",
+                    "value": "prod,oauth"
+                  },
+                  {
+                    "name": "REDIS_TLS",
+                    "value": "true"
+                  },
+                  {
+                    "name": "API_TOKEN",
+                    "value": "masked (after)"
+                  },
+                  {
+                    "name": "UNCHANGED",
+                    "value": "x"
+                  },
+                  {
+                    "name": "OTEL_EXPORTER_OTLP_ENDPOINT",
+                    "value": "http://otel.dev.demo.example.internal:4317"
+                  },
+                  {
+                    "name": "EXT_SECRET",
+                    "secretRef": "pilotapi-ext-secret"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 2,
+              "maxReplicas": 4
+            }
+          }
+        }
+      },
+      "delta": [
+        {
+          "path": "tags",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "livraison",
+              "propertyChangeType": "Modify",
+              "before": "G01R02C01_LIV01",
+              "after": "G01R02C01_LIV02"
+            }
+          ]
+        },
+        {
+          "path": "properties",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "configuration",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "secrets",
+                  "propertyChangeType": "Array",
+                  "children": [
+                    {
+                      "path": "0",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "name",
+                          "propertyChangeType": "Modify"
+                        },
+                        {
+                          "path": "keyVaultUrl",
+                          "propertyChangeType": "Modify"
+                        },
+                        {
+                          "path": "identity",
+                          "propertyChangeType": "Modify"
+                        }
+                      ]
+                    },
+                    {
+                      "path": "1",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "name",
+                          "propertyChangeType": "Modify"
+                        },
+                        {
+                          "path": "keyVaultUrl",
+                          "propertyChangeType": "Modify"
+                        },
+                        {
+                          "path": "identity",
+                          "propertyChangeType": "Modify"
+                        }
+                      ]
+                    },
+                    {
+                      "path": "2",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "name",
+                          "propertyChangeType": "Modify"
+                        },
+                        {
+                          "path": "keyVaultUrl",
+                          "propertyChangeType": "Modify"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "template",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "containers",
+                  "propertyChangeType": "Array",
+                  "children": [
+                    {
+                      "path": "0",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "image",
+                          "propertyChangeType": "Modify",
+                          "before": "crcontosodemodev.azurecr.io/pilotapi@sha256:aaaa",
+                          "after": "crcontosodemodev.azurecr.io/pilotapi@sha256:bbbb"
+                        },
+                        {
+                          "path": "env",
+                          "propertyChangeType": "Array",
+                          "children": [
+                            {
+                              "path": "0",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "1",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "name",
+                                  "propertyChangeType": "Modify"
+                                },
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "2",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "4",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "name",
+                                  "propertyChangeType": "Modify"
+                                },
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "path": "scale",
+                  "propertyChangeType": "Modify",
+                  "children": [
+                    {
+                      "path": "minReplicas",
+                      "propertyChangeType": "Modify",
+                      "before": 1,
+                      "after": 2
+                    },
+                    {
+                      "path": "maxReplicas",
+                      "propertyChangeType": "Modify",
+                      "before": 2,
+                      "after": 4
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/containerApps/pilotapidev2",
+      "changeType": "Modify",
+      "before": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "G01R02C01_LIV01",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": [
+              {
+                "name": "pilotapi-old",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/pilotapi-old",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev"
+              },
+              {
+                "name": "redis-url",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/kvs-redis-url",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-redis-dev"
+              },
+              {
+                "name": "same",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/same",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev"
+              }
+            ]
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "pilotapidev2",
+                "image": "crcontosodemodev.azurecr.io/pilotapi@sha256:aaaa",
+                "resources": {
+                  "cpu": 0.5,
+                  "memory": "1Gi"
+                },
+                "env": [
+                  {
+                    "name": "SPRING_PROFILES_ACTIVE",
+                    "value": "prod,basic"
+                  },
+                  {
+                    "name": "LEGACY_BACKEND_URL",
+                    "value": "https://legacy.example/api"
+                  },
+                  {
+                    "name": "API_TOKEN",
+                    "value": "masked (before)"
+                  },
+                  {
+                    "name": "UNCHANGED",
+                    "value": "x"
+                  },
+                  {
+                    "name": "REDIS_TLS",
+                    "value": "true"
+                  },
+                  {
+                    "name": "EXT_SECRET",
+                    "secretRef": "pilotapi-ext-secret"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 1,
+              "maxReplicas": 2
+            }
+          }
+        }
+      },
+      "after": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "G01R02C01_LIV02",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": [
+              {
+                "name": "redis-url",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/kvs-redis-url-v2",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-redis-dev"
+              },
+              {
+                "name": "same",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/same",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev"
+              },
+              {
+                "name": "pilotapi-ext-secret",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/kvs-ext",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev"
+              }
+            ]
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "pilotapidev2",
+                "image": "crcontosodemodev.azurecr.io/pilotapi@sha256:bbbb",
+                "resources": {
+                  "cpu": 0.5,
+                  "memory": "1Gi"
+                },
+                "env": [
+                  {
+                    "name": "SPRING_PROFILES_ACTIVE",
+                    "value": "prod,oauth"
+                  },
+                  {
+                    "name": "REDIS_TLS",
+                    "value": "true"
+                  },
+                  {
+                    "name": "API_TOKEN",
+                    "value": "masked (after)"
+                  },
+                  {
+                    "name": "UNCHANGED",
+                    "value": "x"
+                  },
+                  {
+                    "name": "OTEL_EXPORTER_OTLP_ENDPOINT",
+                    "value": "http://otel.dev.demo.example.internal:4317"
+                  },
+                  {
+                    "name": "EXT_SECRET",
+                    "secretRef": "pilotapi-ext-secret"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 2,
+              "maxReplicas": 4
+            }
+          }
+        }
+      },
+      "delta": [
+        {
+          "path": "tags",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "livraison",
+              "propertyChangeType": "Modify",
+              "before": "G01R02C01_LIV01",
+              "after": "G01R02C01_LIV02"
+            }
+          ]
+        },
+        {
+          "path": "properties",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "configuration",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "secrets",
+                  "propertyChangeType": "Array",
+                  "children": [
+                    {
+                      "path": "0",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "name",
+                          "propertyChangeType": "Modify"
+                        },
+                        {
+                          "path": "keyVaultUrl",
+                          "propertyChangeType": "Modify"
+                        },
+                        {
+                          "path": "identity",
+                          "propertyChangeType": "Modify"
+                        }
+                      ]
+                    },
+                    {
+                      "path": "1",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "name",
+                          "propertyChangeType": "Modify"
+                        },
+                        {
+                          "path": "keyVaultUrl",
+                          "propertyChangeType": "Modify"
+                        },
+                        {
+                          "path": "identity",
+                          "propertyChangeType": "Modify"
+                        }
+                      ]
+                    },
+                    {
+                      "path": "2",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "name",
+                          "propertyChangeType": "Modify"
+                        },
+                        {
+                          "path": "keyVaultUrl",
+                          "propertyChangeType": "Modify"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "template",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "containers",
+                  "propertyChangeType": "Array",
+                  "children": [
+                    {
+                      "path": "0",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "image",
+                          "propertyChangeType": "Modify",
+                          "before": "crcontosodemodev.azurecr.io/pilotapi@sha256:aaaa",
+                          "after": "crcontosodemodev.azurecr.io/pilotapi@sha256:bbbb"
+                        },
+                        {
+                          "path": "env",
+                          "propertyChangeType": "Array",
+                          "children": [
+                            {
+                              "path": "0",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "1",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "name",
+                                  "propertyChangeType": "Modify"
+                                },
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "2",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "4",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "name",
+                                  "propertyChangeType": "Modify"
+                                },
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "path": "scale",
+                  "propertyChangeType": "Modify",
+                  "children": [
+                    {
+                      "path": "minReplicas",
+                      "propertyChangeType": "Modify",
+                      "before": 1,
+                      "after": 2
+                    },
+                    {
+                      "path": "maxReplicas",
+                      "propertyChangeType": "Modify",
+                      "before": 2,
+                      "after": 4
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/containerApps/coreapi-dev1",
+      "changeType": "Modify",
+      "before": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "L03",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": []
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "coreapi-dev1",
+                "image": "crcontosodemodev.azurecr.io/coreapi@sha256:c001",
+                "resources": {
+                  "cpu": 0.5,
+                  "memory": "1Gi"
+                },
+                "env": [
+                  {
+                    "name": "JAVA_OPTS",
+                    "value": "-Xmx512m"
+                  },
+                  {
+                    "name": "DB_POOL_SIZE",
+                    "value": "10"
+                  },
+                  {
+                    "name": "CACHE_TTL",
+                    "value": "300"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 1,
+              "maxReplicas": 3
+            }
+          }
+        }
+      },
+      "after": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "L04",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": []
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "coreapi-dev1",
+                "image": "crcontosodemodev.azurecr.io/coreapi@sha256:c002",
+                "resources": {
+                  "cpu": 1.0,
+                  "memory": "2Gi"
+                },
+                "env": [
+                  {
+                    "name": "JAVA_OPTS",
+                    "value": "-Xmx1g -XX:+UseG1GC"
+                  },
+                  {
+                    "name": "DB_POOL_SIZE",
+                    "value": "25"
+                  },
+                  {
+                    "name": "CACHE_TTL",
+                    "value": "300"
+                  },
+                  {
+                    "name": "RULES_ENGINE",
+                    "value": "v2"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 1,
+              "maxReplicas": 3
+            }
+          }
+        }
+      },
+      "delta": [
+        {
+          "path": "tags",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "livraison",
+              "propertyChangeType": "Modify",
+              "before": "L03",
+              "after": "L04"
+            }
+          ]
+        },
+        {
+          "path": "properties",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "template",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "containers",
+                  "propertyChangeType": "Array",
+                  "children": [
+                    {
+                      "path": "0",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "image",
+                          "propertyChangeType": "Modify",
+                          "before": "crcontosodemodev.azurecr.io/coreapi@sha256:c001",
+                          "after": "crcontosodemodev.azurecr.io/coreapi@sha256:c002"
+                        },
+                        {
+                          "path": "resources",
+                          "propertyChangeType": "Modify",
+                          "children": [
+                            {
+                              "path": "cpu",
+                              "propertyChangeType": "Modify",
+                              "before": 0.5,
+                              "after": 1.0
+                            },
+                            {
+                              "path": "memory",
+                              "propertyChangeType": "Modify",
+                              "before": "1Gi",
+                              "after": "2Gi"
+                            }
+                          ]
+                        },
+                        {
+                          "path": "env",
+                          "propertyChangeType": "Array",
+                          "children": [
+                            {
+                              "path": "0",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "1",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "3",
+                              "propertyChangeType": "Create"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/containerApps/coreapi-dev3",
+      "changeType": "Create",
+      "after": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "L04",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": [
+              {
+                "name": "db-password",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/kvs-coreapi-db",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev"
+              }
+            ]
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "coreapi-dev3",
+                "image": "crcontosodemodev.azurecr.io/coreapi@sha256:c002",
+                "resources": {
+                  "cpu": 1.0,
+                  "memory": "2Gi"
+                },
+                "env": [
+                  {
+                    "name": "JAVA_OPTS",
+                    "value": "-Xmx1g -XX:+UseG1GC"
+                  },
+                  {
+                    "name": "DB_POOL_SIZE",
+                    "value": "25"
+                  },
+                  {
+                    "name": "RULES_ENGINE",
+                    "value": "v2"
+                  },
+                  {
+                    "name": "DB_PASSWORD",
+                    "value": "masked"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 1,
+              "maxReplicas": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/containerApps/coreapi-dev2",
+      "changeType": "Delete",
+      "before": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "L02",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": []
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "coreapi-dev2",
+                "image": "crcontosodemodev.azurecr.io/coreapi@sha256:c000",
+                "resources": {
+                  "cpu": 0.5,
+                  "memory": "1Gi"
+                },
+                "env": [
+                  {
+                    "name": "JAVA_OPTS",
+                    "value": "-Xmx512m"
+                  },
+                  {
+                    "name": "DB_POOL_SIZE",
+                    "value": "10"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 1,
+              "maxReplicas": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/containerApps/coreapi-dev0",
+      "changeType": "NoChange"
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/containerApps/crm-proxy-dev",
+      "changeType": "Modify",
+      "before": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "L05",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": []
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "crm-proxy-dev",
+                "image": "crcontosodemodev.azurecr.io/crm-proxy@sha256:d001",
+                "resources": {
+                  "cpu": 0.5,
+                  "memory": "1Gi"
+                },
+                "env": [
+                  {
+                    "name": "UPSTREAM_URL",
+                    "value": "https://crm.example/api/v1"
+                  },
+                  {
+                    "name": "TIMEOUT_MS",
+                    "value": "3000"
+                  },
+                  {
+                    "name": "RETRY",
+                    "value": "2"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 1,
+              "maxReplicas": 3
+            }
+          }
+        }
+      },
+      "after": {
+        "location": "France Central",
+        "tags": {
+          "livraison": "L06",
+          "env": "dev"
+        },
+        "identity": {
+          "type": "UserAssigned",
+          "userAssignedIdentities": {
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev": {},
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev": {}
+          }
+        },
+        "properties": {
+          "managedEnvironmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "configuration": {
+            "activeRevisionsMode": "Single",
+            "ingress": {
+              "external": false,
+              "targetPort": 8080,
+              "transport": "Auto",
+              "allowInsecure": false
+            },
+            "registries": [
+              {
+                "server": "crcontosodemodev.azurecr.io",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+              }
+            ],
+            "secrets": [
+              {
+                "name": "client-secret",
+                "keyVaultUrl": "https://kv-contoso-demo-dev-3c62.vault.azure.net/secrets/kvs-crm-client",
+                "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev"
+              }
+            ]
+          },
+          "template": {
+            "containers": [
+              {
+                "name": "crm-proxy-dev",
+                "image": "crcontosodemodev.azurecr.io/crm-proxy@sha256:d002",
+                "resources": {
+                  "cpu": 0.5,
+                  "memory": "1Gi"
+                },
+                "env": [
+                  {
+                    "name": "UPSTREAM_URL",
+                    "value": "https://crm.example/api/v2"
+                  },
+                  {
+                    "name": "TIMEOUT_MS",
+                    "value": "5000"
+                  },
+                  {
+                    "name": "RETRY",
+                    "value": "3"
+                  },
+                  {
+                    "name": "CLIENT_SECRET",
+                    "value": "masked"
+                  }
+                ]
+              }
+            ],
+            "scale": {
+              "minReplicas": 1,
+              "maxReplicas": 3
+            }
+          }
+        }
+      },
+      "delta": [
+        {
+          "path": "tags",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "livraison",
+              "propertyChangeType": "Modify",
+              "before": "L05",
+              "after": "L06"
+            }
+          ]
+        },
+        {
+          "path": "properties",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "configuration",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "secrets",
+                  "propertyChangeType": "Array",
+                  "children": [
+                    {
+                      "path": "0",
+                      "propertyChangeType": "Create"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "path": "template",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "containers",
+                  "propertyChangeType": "Array",
+                  "children": [
+                    {
+                      "path": "0",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "image",
+                          "propertyChangeType": "Modify",
+                          "before": "crcontosodemodev.azurecr.io/crm-proxy@sha256:d001",
+                          "after": "crcontosodemodev.azurecr.io/crm-proxy@sha256:d002"
+                        },
+                        {
+                          "path": "env",
+                          "propertyChangeType": "Array",
+                          "children": [
+                            {
+                              "path": "0",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "1",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "2",
+                              "propertyChangeType": "Modify",
+                              "children": [
+                                {
+                                  "path": "value",
+                                  "propertyChangeType": "Modify"
+                                }
+                              ]
+                            },
+                            {
+                              "path": "3",
+                              "propertyChangeType": "Create"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-crm-egress-dev",
+      "changeType": "Modify",
+      "before": {
+        "location": "francecentral",
+        "tags": {
+          "owner": "demo"
+        }
+      },
+      "after": {
+        "location": "francecentral",
+        "tags": {
+          "owner": "demo",
+          "costcenter": "CC-1234"
+        }
+      },
+      "delta": [
+        {
+          "path": "tags",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "costcenter",
+              "propertyChangeType": "Create",
+              "after": "CC-1234"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Cache/redisEnterprise/amrcontosodemomaindev",
+      "changeType": "Modify",
+      "before": {
+        "sku": {
+          "name": "Balanced_B1"
+        },
+        "location": "France Central",
+        "properties": {
+          "minimumTlsVersion": "1.2",
+          "publicNetworkAccess": "Disabled",
+          "highAvailability": "Enabled"
+        },
+        "tags": {
+          "env": "dev"
+        }
+      },
+      "after": {
+        "sku": {
+          "name": "Balanced_B3"
+        },
+        "location": "France Central",
+        "properties": {
+          "minimumTlsVersion": "1.2",
+          "publicNetworkAccess": "Disabled",
+          "highAvailability": "Enabled"
+        },
+        "tags": {
+          "env": "dev",
+          "costcenter": "CC-1234"
+        }
+      },
+      "delta": [
+        {
+          "path": "sku",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "name",
+              "propertyChangeType": "Modify",
+              "before": "Balanced_B1",
+              "after": "Balanced_B3"
+            }
+          ]
+        },
+        {
+          "path": "tags",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "costcenter",
+              "propertyChangeType": "Create",
+              "after": "CC-1234"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.KeyVault/vaults/kv-contoso-demo-dev-3c62",
+      "changeType": "Modify",
+      "before": {
+        "location": "francecentral",
+        "properties": {
+          "sku": {
+            "family": "A",
+            "name": "standard"
+          },
+          "enableRbacAuthorization": true,
+          "enableSoftDelete": true,
+          "softDeleteRetentionInDays": 7,
+          "publicNetworkAccess": "disabled",
+          "networkAcls": {
+            "defaultAction": "Deny",
+            "bypass": "None"
+          }
+        }
+      },
+      "after": {
+        "location": "francecentral",
+        "properties": {
+          "sku": {
+            "family": "A",
+            "name": "standard"
+          },
+          "enableRbacAuthorization": true,
+          "enableSoftDelete": true,
+          "softDeleteRetentionInDays": 30,
+          "publicNetworkAccess": "disabled",
+          "networkAcls": {
+            "defaultAction": "Deny",
+            "bypass": "AzureServices"
+          },
+          "enablePurgeProtection": true
+        }
+      },
+      "delta": [
+        {
+          "path": "properties",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "softDeleteRetentionInDays",
+              "propertyChangeType": "Modify",
+              "before": 7,
+              "after": 30
+            },
+            {
+              "path": "networkAcls",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "bypass",
+                  "propertyChangeType": "Modify",
+                  "before": "None",
+                  "after": "AzureServices"
+                }
+              ]
+            },
+            {
+              "path": "enablePurgeProtection",
+              "propertyChangeType": "Create",
+              "after": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ContainerRegistry/registries/crcontosodemodev",
+      "changeType": "Modify",
+      "before": {
+        "sku": {
+          "name": "Premium"
+        },
+        "location": "francecentral",
+        "properties": {
+          "adminUserEnabled": false,
+          "publicNetworkAccess": "Disabled",
+          "zoneRedundancy": "Disabled",
+          "policies": {
+            "retentionPolicy": {
+              "status": "disabled",
+              "days": 7
+            }
+          }
+        }
+      },
+      "after": {
+        "sku": {
+          "name": "Premium"
+        },
+        "location": "francecentral",
+        "properties": {
+          "adminUserEnabled": false,
+          "publicNetworkAccess": "Disabled",
+          "zoneRedundancy": "Enabled",
+          "policies": {
+            "retentionPolicy": {
+              "status": "enabled",
+              "days": 30
+            }
+          }
+        }
+      },
+      "delta": [
+        {
+          "path": "properties",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "zoneRedundancy",
+              "propertyChangeType": "Modify",
+              "before": "Disabled",
+              "after": "Enabled"
+            },
+            {
+              "path": "policies",
+              "propertyChangeType": "Modify",
+              "children": [
+                {
+                  "path": "retentionPolicy",
+                  "propertyChangeType": "Modify",
+                  "children": [
+                    {
+                      "path": "status",
+                      "propertyChangeType": "Modify",
+                      "before": "disabled",
+                      "after": "enabled"
+                    },
+                    {
+                      "path": "days",
+                      "propertyChangeType": "Modify",
+                      "before": 7,
+                      "after": 30
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Storage/storageAccounts/stcontosodemomaindev3c62",
+      "changeType": "Modify",
+      "before": {
+        "sku": {
+          "name": "Standard_LRS"
+        },
+        "kind": "StorageV2",
+        "location": "francecentral",
+        "properties": {
+          "minimumTlsVersion": "TLS1_2",
+          "allowBlobPublicAccess": false,
+          "supportsHttpsTrafficOnly": true,
+          "networkAcls": {
+            "defaultAction": "Deny"
+          }
+        }
+      },
+      "after": {
+        "sku": {
+          "name": "Standard_ZRS"
+        },
+        "kind": "StorageV2",
+        "location": "francecentral",
+        "properties": {
+          "minimumTlsVersion": "TLS1_2",
+          "allowBlobPublicAccess": false,
+          "supportsHttpsTrafficOnly": true,
+          "networkAcls": {
+            "defaultAction": "Deny"
+          }
+        }
+      },
+      "delta": [
+        {
+          "path": "sku",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "name",
+              "propertyChangeType": "Modify",
+              "before": "Standard_LRS",
+              "after": "Standard_ZRS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.OperationalInsights/workspaces/log-contoso-demo-dev",
+      "changeType": "Modify",
+      "before": {
+        "location": "francecentral",
+        "properties": {
+          "sku": {
+            "name": "PerGB2018"
+          },
+          "retentionInDays": 30,
+          "features": {
+            "enableLogAccessUsingOnlyResourcePermissions": true
+          }
+        }
+      },
+      "after": {
+        "location": "francecentral",
+        "properties": {
+          "sku": {
+            "name": "PerGB2018"
+          },
+          "retentionInDays": 90,
+          "features": {
+            "enableLogAccessUsingOnlyResourcePermissions": true
+          },
+          "workspaceCapping": {
+            "dailyQuotaGb": 5
+          }
+        }
+      },
+      "delta": [
+        {
+          "path": "properties",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "retentionInDays",
+              "propertyChangeType": "Modify",
+              "before": 30,
+              "after": 90
+            },
+            {
+              "path": "workspaceCapping",
+              "propertyChangeType": "Create"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Insights/components/appicontosodemodev",
+      "changeType": "Modify",
+      "before": {
+        "kind": "web",
+        "location": "francecentral",
+        "properties": {
+          "Application_Type": "web",
+          "SamplingPercentage": 100,
+          "RetentionInDays": 90,
+          "IngestionMode": "LogAnalytics"
+        }
+      },
+      "after": {
+        "kind": "web",
+        "location": "francecentral",
+        "properties": {
+          "Application_Type": "web",
+          "SamplingPercentage": 50,
+          "RetentionInDays": 90,
+          "IngestionMode": "LogAnalytics"
+        }
+      },
+      "delta": [
+        {
+          "path": "properties",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "SamplingPercentage",
+              "propertyChangeType": "Modify",
+              "before": 100,
+              "after": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+      "changeType": "Modify",
+      "before": {
+        "location": "francecentral",
+        "properties": {
+          "zoneRedundant": false,
+          "vnetConfiguration": {
+            "internal": true,
+            "infrastructureSubnetId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-network-dev/providers/Microsoft.Network/virtualNetworks/vnet-contoso-demo-dev/subnets/snet-aca01"
+          },
+          "workloadProfiles": [
+            {
+              "name": "Consumption",
+              "workloadProfileType": "Consumption"
+            }
+          ]
+        }
+      },
+      "after": {
+        "location": "francecentral",
+        "properties": {
+          "zoneRedundant": false,
+          "vnetConfiguration": {
+            "internal": true,
+            "infrastructureSubnetId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-network-dev/providers/Microsoft.Network/virtualNetworks/vnet-contoso-demo-dev/subnets/snet-aca01"
+          },
+          "workloadProfiles": [
+            {
+              "name": "Consumption",
+              "workloadProfileType": "Consumption"
+            },
+            {
+              "name": "D4",
+              "workloadProfileType": "D4",
+              "minimumCount": 1,
+              "maximumCount": 3
+            }
+          ]
+        }
+      },
+      "delta": [
+        {
+          "path": "properties",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "workloadProfiles",
+              "propertyChangeType": "Array",
+              "children": [
+                {
+                  "path": "1",
+                  "propertyChangeType": "Create"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-network-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-contoso-demo-aca01-dev",
+      "changeType": "Modify",
+      "before": {
+        "location": "francecentral",
+        "properties": {
+          "securityRules": [
+            {
+              "name": "allow-https",
+              "properties": {
+                "priority": 100,
+                "direction": "Inbound",
+                "access": "Allow",
+                "protocol": "Tcp",
+                "sourceAddressPrefix": "10.0.0.0/8",
+                "destinationPortRange": "443",
+                "destinationAddressPrefix": "*"
+              }
+            },
+            {
+              "name": "allow-lb",
+              "properties": {
+                "priority": 110,
+                "direction": "Inbound",
+                "access": "Allow",
+                "protocol": "Tcp",
+                "sourceAddressPrefix": "AzureLoadBalancer",
+                "destinationPortRange": "*",
+                "destinationAddressPrefix": "*"
+              }
+            },
+            {
+              "name": "deny-all",
+              "properties": {
+                "priority": 4000,
+                "direction": "Inbound",
+                "access": "Deny",
+                "protocol": "Tcp",
+                "sourceAddressPrefix": "*",
+                "destinationPortRange": "*",
+                "destinationAddressPrefix": "*"
+              }
+            }
+          ]
+        }
+      },
+      "after": {
+        "location": "francecentral",
+        "properties": {
+          "securityRules": [
+            {
+              "name": "allow-https",
+              "properties": {
+                "priority": 100,
+                "direction": "Inbound",
+                "access": "Allow",
+                "protocol": "Tcp",
+                "sourceAddressPrefix": "10.0.0.0/8,172.16.0.0/12",
+                "destinationPortRange": "443",
+                "destinationAddressPrefix": "*"
+              }
+            },
+            {
+              "name": "allow-redis",
+              "properties": {
+                "priority": 105,
+                "direction": "Inbound",
+                "access": "Allow",
+                "protocol": "Tcp",
+                "sourceAddressPrefix": "10.20.0.0/24",
+                "destinationPortRange": "10000",
+                "destinationAddressPrefix": "*"
+              }
+            },
+            {
+              "name": "allow-lb",
+              "properties": {
+                "priority": 110,
+                "direction": "Inbound",
+                "access": "Allow",
+                "protocol": "Tcp",
+                "sourceAddressPrefix": "AzureLoadBalancer",
+                "destinationPortRange": "*",
+                "destinationAddressPrefix": "*"
+              }
+            },
+            {
+              "name": "deny-all",
+              "properties": {
+                "priority": 4000,
+                "direction": "Inbound",
+                "access": "Deny",
+                "protocol": "Tcp",
+                "sourceAddressPrefix": "*",
+                "destinationPortRange": "*",
+                "destinationAddressPrefix": "*"
+              }
+            }
+          ]
+        }
+      },
+      "delta": [
+        {
+          "path": "properties",
+          "propertyChangeType": "Modify",
+          "children": [
+            {
+              "path": "securityRules",
+              "propertyChangeType": "Array",
+              "children": [
+                {
+                  "path": "0",
+                  "propertyChangeType": "Modify",
+                  "children": [
+                    {
+                      "path": "properties",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "sourceAddressPrefix",
+                          "propertyChangeType": "Modify",
+                          "before": "10.0.0.0/8",
+                          "after": "10.0.0.0/8,172.16.0.0/12"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "path": "1",
+                  "propertyChangeType": "Modify",
+                  "children": [
+                    {
+                      "path": "name",
+                      "propertyChangeType": "Modify",
+                      "before": "allow-lb",
+                      "after": "allow-redis"
+                    },
+                    {
+                      "path": "properties",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "priority",
+                          "propertyChangeType": "Modify",
+                          "before": 110,
+                          "after": 105
+                        },
+                        {
+                          "path": "sourceAddressPrefix",
+                          "propertyChangeType": "Modify",
+                          "before": "AzureLoadBalancer",
+                          "after": "10.20.0.0/24"
+                        },
+                        {
+                          "path": "destinationPortRange",
+                          "propertyChangeType": "Modify",
+                          "before": "*",
+                          "after": "10000"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "path": "2",
+                  "propertyChangeType": "Modify",
+                  "children": [
+                    {
+                      "path": "name",
+                      "propertyChangeType": "Modify",
+                      "before": "deny-all",
+                      "after": "allow-lb"
+                    },
+                    {
+                      "path": "properties",
+                      "propertyChangeType": "Modify",
+                      "children": [
+                        {
+                          "path": "priority",
+                          "propertyChangeType": "Modify",
+                          "before": 4000,
+                          "after": 110
+                        },
+                        {
+                          "path": "access",
+                          "propertyChangeType": "Modify",
+                          "before": "Deny",
+                          "after": "Allow"
+                        },
+                        {
+                          "path": "sourceAddressPrefix",
+                          "propertyChangeType": "Modify",
+                          "before": "*",
+                          "after": "AzureLoadBalancer"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "path": "3",
+                  "propertyChangeType": "Create"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Network/privateEndpoints/pep-contoso-demo-monitor-dev",
+      "changeType": "Create",
+      "after": {
+        "location": "francecentral",
+        "properties": {
+          "subnet": {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-network-dev/providers/Microsoft.Network/virtualNetworks/vnet-contoso-demo-dev/subnets/snet-backpe"
+          },
+          "privateLinkServiceConnections": [
+            {
+              "name": "monitor",
+              "properties": {
+                "privateLinkServiceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Insights/privateLinkScopes/ampls-contoso-demo-dev",
+                "groupIds": [
+                  "azuremonitor"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-network-dev/providers/Microsoft.Network/privateDnsZones/privatelink.monitor.azure.com",
+      "changeType": "Create",
+      "after": {
+        "location": "global",
+        "properties": {}
+      }
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-network-dev/providers/Microsoft.Network/privateDnsZones/virtualNetworkLinks/privatelink.monitor.azure.com/pdnslink-contoso-demo-monitor-dev",
+      "changeType": "Create",
+      "after": {
+        "location": "global",
+        "properties": {
+          "registrationEnabled": false,
+          "virtualNetwork": {
+            "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-network-dev/providers/Microsoft.Network/virtualNetworks/vnet-contoso-demo-dev"
+          }
+        }
+      }
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-network-dev/providers/Microsoft.Network/networkSecurityGroups/nsg-contoso-demo-jumpbox-dev",
+      "changeType": "Delete",
+      "before": {
+        "location": "francecentral",
+        "properties": {
+          "securityRules": [
+            {
+              "name": "allow-ssh",
+              "properties": {
+                "priority": 100,
+                "direction": "Inbound",
+                "access": "Allow",
+                "protocol": "Tcp",
+                "sourceAddressPrefix": "10.0.0.0/8",
+                "destinationPortRange": "22",
+                "destinationAddressPrefix": "*"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Insights/metricAlerts/alert-contoso-demo-cae-restarts-dev",
+      "changeType": "Create",
+      "after": {
+        "location": "global",
+        "properties": {
+          "severity": 2,
+          "enabled": true,
+          "evaluationFrequency": "PT5M",
+          "windowSize": "PT15M",
+          "scopes": [
+            "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev"
+          ],
+          "criteria": {
+            "allOf": [
+              {
+                "name": "restarts",
+                "metricName": "RestartCount",
+                "operator": "GreaterThan",
+                "threshold": 3,
+                "timeAggregation": "Total"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-network-dev/providers/Microsoft.Network/virtualNetworks/vnet-contoso-demo-dev",
+      "changeType": "NoChange"
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Network/privateEndpoints/pep-contoso-demo-kv-dev",
+      "changeType": "NoChange"
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Network/privateEndpoints/pep-contoso-demo-redis-dev",
+      "changeType": "NoChange"
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-network-dev/providers/Microsoft.Network/privateDnsZones/privatelink.vaultcore.azure.net",
+      "changeType": "NoChange"
+    },
+    {
+      "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-monitoring-dev",
+      "changeType": "Ignore"
+    }
+  ]
+}

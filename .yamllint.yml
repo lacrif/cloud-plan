@@ -1,0 +1,12 @@
+# Configuration de yamllint (job lint-ci), identique dans tous les dépôts Eligibilité.
+extends: default
+# Fichiers ignorés par git (node_modules, dist...).
+ignore-from-file: .gitignore
+rules:
+  braces:
+    min-spaces-inside: 0
+    max-spaces-inside: 1
+  # Pas de "---" en tête : il sépare l'en-tête spec des composants du reste du fichier.
+  document-start: disable
+  line-length:
+    max: 200

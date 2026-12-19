@@ -1,0 +1,655 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.14.0",
+  "resource_changes": [
+    {
+      "address": "module.apps.azapi_resource.crm_proxy[\"crm-proxy-dev\"]",
+      "mode": "managed",
+      "type": "azapi_resource",
+      "name": "crm_proxy",
+      "provider_name": "registry.terraform.io/azure/azapi",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/containerApps/crm-proxy-dev",
+          "type": "Microsoft.App/containerApps@2025-01-01",
+          "name": "crm-proxy-dev",
+          "parent_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev",
+          "location": "francecentral",
+          "tags": {
+            "env": "dev",
+            "livraison": "LIV07"
+          },
+          "identity": [],
+          "body": {
+            "properties": {
+              "environmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+              "workloadProfileName": "Consumption",
+              "configuration": {
+                "activeRevisionsMode": "Single",
+                "registries": [
+                  {
+                    "server": "crcontosodemodev.azurecr.io",
+                    "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+                  }
+                ],
+                "ingress": {
+                  "external": false,
+                  "targetPort": 8080,
+                  "exposedPort": 8080,
+                  "transport": "Tcp",
+                  "traffic": [
+                    {
+                      "latestRevision": true,
+                      "weight": 100
+                    }
+                  ]
+                },
+                "secrets": [
+                  {
+                    "name": "redis-url",
+                    "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev",
+                    "keyVaultUrl": "https://kv-contoso-demo-dev.vault.azure.net/secrets/redis-url"
+                  }
+                ]
+              },
+              "template": {
+                "containers": [
+                  {
+                    "name": "crm-proxy",
+                    "image": "crcontosodemodev.azurecr.io/crm-proxy:1.0.0",
+                    "env": [
+                      {
+                        "name": "PROXY_PORT",
+                        "value": "8080"
+                      },
+                      {
+                        "name": "LOG_LEVEL",
+                        "value": "info"
+                      }
+                    ],
+                    "resources": {
+                      "cpu": 0.25,
+                      "memory": "0.5Gi"
+                    }
+                  }
+                ],
+                "scale": {
+                  "minReplicas": 1,
+                  "maxReplicas": 1
+                }
+              }
+            }
+          },
+          "sensitive_body": null,
+          "response_export_values": null,
+          "output": null
+        },
+        "after": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/containerApps/crm-proxy-dev",
+          "type": "Microsoft.App/containerApps@2025-01-01",
+          "name": "crm-proxy-dev",
+          "parent_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev",
+          "location": "francecentral",
+          "tags": {
+            "env": "dev",
+            "livraison": "LIV07"
+          },
+          "identity": [],
+          "body": {
+            "properties": {
+              "environmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+              "workloadProfileName": "Consumption",
+              "configuration": {
+                "activeRevisionsMode": "Single",
+                "registries": [
+                  {
+                    "server": "crcontosodemodev.azurecr.io",
+                    "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+                  }
+                ],
+                "ingress": {
+                  "external": false,
+                  "targetPort": 8080,
+                  "exposedPort": 8080,
+                  "transport": "Tcp",
+                  "traffic": [
+                    {
+                      "latestRevision": true,
+                      "weight": 100
+                    }
+                  ]
+                },
+                "secrets": [
+                  {
+                    "name": "redis-url",
+                    "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev",
+                    "keyVaultUrl": "https://kv-contoso-demo-dev.vault.azure.net/secrets/redis-url"
+                  }
+                ]
+              },
+              "template": {
+                "containers": [
+                  {
+                    "name": "crm-proxy",
+                    "image": "crcontosodemodev.azurecr.io/crm-proxy:1.1.0",
+                    "env": [
+                      {
+                        "name": "PROXY_PORT",
+                        "value": "8080"
+                      },
+                      {
+                        "name": "LOG_LEVEL",
+                        "value": "debug"
+                      },
+                      {
+                        "name": "UPSTREAM_TIMEOUT",
+                        "value": "30"
+                      }
+                    ],
+                    "resources": {
+                      "cpu": 0.25,
+                      "memory": "0.5Gi"
+                    }
+                  }
+                ],
+                "scale": {
+                  "minReplicas": 1,
+                  "maxReplicas": 1
+                }
+              }
+            }
+          },
+          "sensitive_body": null,
+          "response_export_values": null,
+          "output": null
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "sensitive_body": true
+        },
+        "after_sensitive": {
+          "sensitive_body": true
+        }
+      }
+    },
+    {
+      "address": "module.apps.azapi_resource.app[\"coreapi-dev1\"]",
+      "mode": "managed",
+      "type": "azapi_resource",
+      "name": "app",
+      "provider_name": "registry.terraform.io/azure/azapi",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "Microsoft.App/containerApps@2025-01-01",
+          "name": "coreapi-dev1",
+          "parent_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev",
+          "location": "francecentral",
+          "tags": {
+            "env": "dev",
+            "livraison": "LIV07"
+          },
+          "identity": [],
+          "body": {
+            "properties": {
+              "environmentId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+              "workloadProfileName": "Consumption",
+              "configuration": {
+                "activeRevisionsMode": "Single",
+                "registries": [
+                  {
+                    "server": "crcontosodemodev.azurecr.io",
+                    "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-registry-dev"
+                  }
+                ],
+                "ingress": {
+                  "external": false,
+                  "targetPort": 8080,
+                  "exposedPort": 8080,
+                  "transport": "Tcp",
+                  "traffic": [
+                    {
+                      "latestRevision": true,
+                      "weight": 100
+                    }
+                  ]
+                },
+                "secrets": [
+                  {
+                    "name": "redis-url",
+                    "identity": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-contoso-demo-secrets-dev",
+                    "keyVaultUrl": "https://kv-contoso-demo-dev.vault.azure.net/secrets/redis-url"
+                  }
+                ]
+              },
+              "template": {
+                "containers": [
+                  {
+                    "name": "crm-proxy",
+                    "image": "mcr.microsoft.com/dotnet/samples:aspnetapp",
+                    "env": [
+                      {
+                        "name": "ASPNETCORE_URLS",
+                        "value": "http://+:8080"
+                      }
+                    ],
+                    "resources": {
+                      "cpu": 0.25,
+                      "memory": "0.5Gi"
+                    }
+                  }
+                ],
+                "scale": {
+                  "minReplicas": 1,
+                  "maxReplicas": 1
+                }
+              }
+            }
+          },
+          "sensitive_body": null,
+          "response_export_values": null,
+          "output": null
+        },
+        "after_unknown": {
+          "id": true,
+          "output": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "sensitive_body": true
+        }
+      }
+    },
+    {
+      "address": "module.apps.azapi_resource.http_route[\"web-dev1\"]",
+      "mode": "managed",
+      "type": "azapi_resource",
+      "name": "http_route",
+      "provider_name": "registry.terraform.io/azure/azapi",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "type": "Microsoft.App/managedEnvironments/httpRouteConfigs@2025-01-01",
+          "name": "web-dev1",
+          "parent_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.App/managedEnvironments/caecontosodemodev",
+          "location": "francecentral",
+          "tags": {
+            "env": "dev",
+            "livraison": "LIV07"
+          },
+          "identity": [],
+          "body": {
+            "properties": {
+              "rules": [
+                {
+                  "routes": [
+                    {
+                      "match": {
+                        "prefix": "/"
+                      },
+                      "action": {
+                        "prefixRewrite": "/"
+                      }
+                    }
+                  ],
+                  "targets": [
+                    {
+                      "containerApp": "webdev1"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "sensitive_body": null,
+          "response_export_values": null,
+          "output": null
+        },
+        "after_unknown": {
+          "id": true,
+          "output": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {
+          "sensitive_body": true
+        }
+      }
+    },
+    {
+      "address": "module.security.azapi_resource.key_vault",
+      "mode": "managed",
+      "type": "azapi_resource",
+      "name": "key_vault",
+      "provider_name": "registry.terraform.io/azure/azapi",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.KeyVault/vaults/kv-contoso-demo-dev",
+          "type": "Microsoft.KeyVault/vaults@2023-07-01",
+          "name": "kv-contoso-demo-dev",
+          "parent_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev",
+          "location": "francecentral",
+          "tags": {
+            "env": "dev",
+            "livraison": "LIV07"
+          },
+          "identity": [],
+          "body": {
+            "properties": {
+              "tenantId": "11111111-1111-1111-1111-111111111111",
+              "sku": {
+                "family": "A",
+                "name": "standard"
+              },
+              "enableRbacAuthorization": true,
+              "enableSoftDelete": true,
+              "enablePurgeProtection": true,
+              "softDeleteRetentionInDays": 7,
+              "publicNetworkAccess": "Enabled"
+            }
+          },
+          "sensitive_body": null,
+          "response_export_values": null,
+          "output": null
+        },
+        "after": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.KeyVault/vaults/kv-contoso-demo-dev",
+          "type": "Microsoft.KeyVault/vaults@2023-07-01",
+          "name": "kv-contoso-demo-dev",
+          "parent_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev",
+          "location": "francecentral",
+          "tags": {
+            "env": "dev",
+            "livraison": "LIV07"
+          },
+          "identity": [],
+          "body": {
+            "properties": {
+              "tenantId": "11111111-1111-1111-1111-111111111111",
+              "sku": {
+                "family": "A",
+                "name": "standard"
+              },
+              "enableRbacAuthorization": true,
+              "enableSoftDelete": true,
+              "enablePurgeProtection": true,
+              "softDeleteRetentionInDays": 30,
+              "publicNetworkAccess": "Disabled"
+            }
+          },
+          "sensitive_body": null,
+          "response_export_values": null,
+          "output": null
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "sensitive_body": true
+        },
+        "after_sensitive": {
+          "sensitive_body": true
+        }
+      }
+    },
+    {
+      "address": "module.storage.azapi_resource.storage_account",
+      "mode": "managed",
+      "type": "azapi_resource",
+      "name": "storage_account",
+      "provider_name": "registry.terraform.io/azure/azapi",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Storage/storageAccounts/stcontosodemodev",
+          "type": "Microsoft.Storage/storageAccounts@2023-05-01",
+          "name": "stcontosodemodev",
+          "parent_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev",
+          "location": "francecentral",
+          "tags": {
+            "env": "dev",
+            "livraison": "LIV07"
+          },
+          "identity": [],
+          "body": {
+            "sku": {
+              "name": "Standard_LRS"
+            },
+            "kind": "StorageV2",
+            "properties": {
+              "minimumTlsVersion": "TLS1_2",
+              "allowBlobPublicAccess": false
+            }
+          },
+          "sensitive_body": null,
+          "response_export_values": null,
+          "output": null
+        },
+        "after": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Storage/storageAccounts/stcontosodemodev",
+          "type": "Microsoft.Storage/storageAccounts@2023-05-01",
+          "name": "stcontosodemodev",
+          "parent_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev",
+          "location": "francecentral",
+          "tags": {
+            "env": "dev",
+            "livraison": "LIV07"
+          },
+          "identity": [],
+          "body": {
+            "sku": {
+              "name": "Standard_GRS"
+            },
+            "kind": "StorageV2",
+            "properties": {
+              "minimumTlsVersion": "TLS1_2",
+              "allowBlobPublicAccess": false
+            }
+          },
+          "sensitive_body": null,
+          "response_export_values": null,
+          "output": null
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "sensitive_body": true
+        },
+        "after_sensitive": {
+          "sensitive_body": true
+        }
+      }
+    },
+    {
+      "address": "module.shared.azapi_resource.container_registry_purge_task",
+      "mode": "managed",
+      "type": "azapi_resource",
+      "name": "container_registry_purge_task",
+      "provider_name": "registry.terraform.io/azure/azapi",
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ContainerRegistry/registries/crcontosodemodev/tasks/purge-old-images",
+          "type": "Microsoft.ContainerRegistry/registries/tasks@2019-06-01-preview",
+          "name": "purge-old-images",
+          "parent_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.ContainerRegistry/registries/crcontosodemodev",
+          "location": "francecentral",
+          "tags": {
+            "env": "dev",
+            "livraison": "LIV07"
+          },
+          "identity": [],
+          "body": {
+            "properties": {
+              "status": "Enabled",
+              "trigger": {
+                "timerTriggers": [
+                  {
+                    "name": "daily",
+                    "schedule": "0 2 * * *"
+                  }
+                ]
+              }
+            }
+          },
+          "sensitive_body": null,
+          "response_export_values": null,
+          "output": null
+        },
+        "after": null,
+        "after_unknown": {},
+        "before_sensitive": {
+          "sensitive_body": true
+        },
+        "after_sensitive": {
+          "sensitive_body": true
+        }
+      }
+    },
+    {
+      "address": "module.databases.azurerm_private_endpoint.redis",
+      "mode": "managed",
+      "type": "azurerm_private_endpoint",
+      "name": "redis",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "before": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Network/privateEndpoints/pe-contoso-demo-redis-dev",
+          "name": "pe-contoso-demo-redis-dev",
+          "location": "francecentral",
+          "resource_group_name": "rg-contoso-demo-apps-dev",
+          "subnet_id": "/s/old"
+        },
+        "after": {
+          "name": "pe-contoso-demo-redis-dev",
+          "location": "francecentral",
+          "resource_group_name": "rg-contoso-demo-apps-dev",
+          "subnet_id": "/s/new"
+        },
+        "after_unknown": {
+          "id": true
+        },
+        "before_sensitive": {},
+        "after_sensitive": {},
+        "replace_paths": [
+          [
+            "subnet_id"
+          ]
+        ]
+      }
+    },
+    {
+      "address": "module.security.azurerm_key_vault_secret.redis_url",
+      "mode": "managed",
+      "type": "azurerm_key_vault_secret",
+      "name": "redis_url",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "id": "https://kv-contoso-demo-dev.vault.azure.net/secrets/redis-url/abc",
+          "name": "redis-url",
+          "value": "rediss://:S3cr3t-old@redis:10000"
+        },
+        "after": {
+          "id": "https://kv-contoso-demo-dev.vault.azure.net/secrets/redis-url/abc",
+          "name": "redis-url",
+          "value": "rediss://:S3cr3t-new@redis:10000"
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "value": true
+        },
+        "after_sensitive": {
+          "value": true
+        }
+      }
+    },
+    {
+      "address": "module.databases.time_rotating.redis_secrets_expiration",
+      "mode": "managed",
+      "type": "time_rotating",
+      "name": "redis_secrets_expiration",
+      "provider_name": "registry.terraform.io/hashicorp/time",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "rotation_days": 90
+        },
+        "after_unknown": {
+          "id": true,
+          "rfc3339": true,
+          "rotation_rfc3339": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.network.azapi_resource.virtual_network",
+      "mode": "managed",
+      "type": "azapi_resource",
+      "name": "virtual_network",
+      "provider_name": "registry.terraform.io/azure/azapi",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Network/virtualNetworks/vnet-contoso-demo-dev",
+          "type": "Microsoft.Network/virtualNetworks@2024-05-01",
+          "name": "vnet-contoso-demo-dev",
+          "location": "francecentral",
+          "body": {
+            "properties": {
+              "addressSpace": {
+                "addressPrefixes": [
+                  "10.10.0.0/22"
+                ]
+              }
+            }
+          }
+        },
+        "after": {
+          "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-contoso-demo-apps-dev/providers/Microsoft.Network/virtualNetworks/vnet-contoso-demo-dev",
+          "type": "Microsoft.Network/virtualNetworks@2024-05-01",
+          "name": "vnet-contoso-demo-dev",
+          "location": "francecentral",
+          "body": {
+            "properties": {
+              "addressSpace": {
+                "addressPrefixes": [
+                  "10.10.0.0/22"
+                ]
+              }
+            }
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    }
+  ]
+}

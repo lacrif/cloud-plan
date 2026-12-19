@@ -1,0 +1,16 @@
+# Contrôles de sécurité du dépôt, identiques dans tous les dépôts Eligibilité.
+# Le .gitlab-ci.yml de chaque dépôt peut écarter secret_detection des pipelines sans
+# contrôle (SECRET_DETECTION_DISABLED dans workflow).
+---
+include:
+  # Les rapports alimentent les widgets de merge request, l'onglet
+  # Security du pipeline et le rapport de vulnérabilités.
+  # Secrets commités (gitleaks) : tous les commits de la merge request, ou les
+  # derniers commits de la branche dans un pipeline de branche.
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
+# Le template place son job dans le stage test, qui n'existe pas ici. Le job ne
+# dépend d'aucun autre et démarre avec le pipeline.
+secret_detection:
+  stage: security
+  needs: []

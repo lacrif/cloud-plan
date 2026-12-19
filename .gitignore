@@ -1,0 +1,7 @@
+# Dépendances, build et données d'exemple (npm run sample)
+node_modules/
+dist/
+public/data/
+
+# Rapports des analyseurs de sécurité
+gl-*.json
