@@ -21,6 +21,7 @@ Format Conventional Commits. Exemple : `fix: corrige l'affichage des variables m
 
 ## RELEASE
 
-Lancer le pipeline sur `main` avec l'input `workflow: release`. Le job `semantic-release-info` calcule la
-version et les notes, le job manuel `semantic-release` crée le tag `vX.Y.Z`, met à jour `CHANGELOG.md` et crée
-la release GitLab. Il ne crée rien s'il n'y a rien à publier. Version et notes : `.releaserc.yml`.
+Automatique : à chaque push sur `main`, le workflow `release.yml` lance semantic-release, qui calcule la version
+d'après les commits, crée le tag `vX.Y.Z` et la release GitHub avec ses notes, puis publie l'image Docker. Il ne crée
+rien s'il n'y a rien à publier. Les PR étant fusionnées en squash, le titre de la PR doit suivre Conventional Commits.
+Règles de version : `.releaserc.yml`.

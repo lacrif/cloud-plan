@@ -47,15 +47,13 @@ Project Settings > Deployment Protection.
 
 ## Release
 
-Une release se crée en poussant un tag `vX.Y.Z` sur `main` :
+Les releases sont automatiques. À chaque push sur `main`, le workflow [release.yml](.github/workflows/release.yml) lance
+[semantic-release](https://github.com/semantic-release/semantic-release), qui calcule la version d’après les commits
+([Conventional Commits](CONTRIBUTING.md#commits), règles dans [.releaserc.yml](.releaserc.yml)). S’il y a quelque chose à
+publier, il crée le tag `vX.Y.Z` et la release GitHub avec ses notes, puis l’image est publiée sur Docker Hub :
+`<utilisateur>/cloud-plan` avec les tags `X.Y.Z`, `X.Y`, `X` et `latest`.
 
-```bash
-git tag v1.2.3 && git push origin v1.2.3
-```
-
-Le workflow [release.yml](.github/workflows/release.yml) crée alors la release GitHub, dont les notes sont générées
-automatiquement par GitHub (catégories selon les étiquettes des pull requests : [.github/release.yml](.github/release.yml)),
-et publie l’image sur Docker Hub : `<utilisateur>/cloud-plan` avec les tags `X.Y.Z`, `X.Y`, `X` et `latest`.
+Les PR étant fusionnées en squash, le titre de la PR doit suivre Conventional Commits (`feat: …`, `fix: …`).
 
 Secrets du dépôt à créer (Settings > Secrets and variables > Actions) :
 
