@@ -1,0 +1,17 @@
+# Calcul automatique de la version (semantic-release) d’après les commits Conventional Commits sur main.
+branches: [main]
+tagFormat: "v${version}"
+plugins:
+  - - "@semantic-release/commit-analyzer"
+    - releaseRules:
+        - { type: refactor, release: patch }
+        - { type: perf, release: patch }
+        - { type: revert, release: patch }
+        - { type: docs, release: false }
+        - { type: ci, release: false }
+        - { type: chore, release: false }
+        - { type: build, release: false }
+        - { type: style, release: false }
+        - { type: test, release: false }
+  - "@semantic-release/release-notes-generator"
+  - "@semantic-release/github"
