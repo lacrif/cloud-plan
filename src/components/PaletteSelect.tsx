@@ -1,9 +1,9 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useId, useState } from 'react'
 import { Check, ChevronDown, Palette } from 'lucide-react'
 import { PALETTES, applyPalette, type PaletteId } from '@/lib/themes'
 
-/** Entrée « Theme » du menu burger : déplie un sous-menu (jour / nuit et palettes Solarized, Dracula, Nord…) ; le choix est mémorisé (index.html l'applique avant le rendu). */
-export function PaletteSelect({ itemClass, children }: { itemClass: string; children?: ReactNode }) {
+/** Entrée « Theme » du menu burger : déplie un sous-menu (palettes Solarized, Dracula, Nord…) ; le choix est mémorisé (index.html l'applique avant le rendu). */
+export function PaletteSelect({ itemClass }: { itemClass: string }) {
   const [current, setCurrent] = useState<string>(() => document.documentElement.getAttribute('data-theme') ?? 'default')
   const [open, setOpen] = useState(false)
   const id = useId()
@@ -15,7 +15,6 @@ export function PaletteSelect({ itemClass, children }: { itemClass: string; chil
       </button>
       {open && (
         <div id={id} role="group" aria-label="Theme" className="ml-4 mt-0.5 space-y-0.5 border-l pl-1.5">
-          {children}
           <ul className="space-y-0.5">
             {PALETTES.map((p) => (
               <li key={p.id}>
