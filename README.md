@@ -8,15 +8,17 @@
 [![Vercel](https://img.shields.io/badge/d%C3%A9mo-Vercel-black?logo=vercel)](https://cloud-plan.vercel.app/)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg)](https://www.conventionalcommits.org)
 
-Site qui affiche le what-if d'un déploiement : une liste de ressources en accordéons, vue avant → après,
-calculée depuis le JSON d'`az deployment group what-if -o json` (`data/whatif.json`, format :
-[src/types.ts](src/types.ts)), collé, téléversé ou chargé par lien
-(`#/upload`). Les valeurs sensibles doivent déjà être masquées dans le JSON.
+Visualisez le résultat d'un déploiement avant de l'appliquer : chaque ressource est un accordéon qui montre
+l'état avant → après. Les entrées acceptées :
 
-Un plan Terraform est lu de la même façon, depuis `terraform show -json plan.tfplan` (ou `terragrunt show -json`) :
-il est converti au format du what-if ([src/lib/terraform.ts](src/lib/terraform.ts)). Les attributs `sensitive` sont affichés
-`(sensitive)`, les valeurs inconnues `(known after apply)`, et une ressource détruite puis recréée apparaît « Modified »
-avec une ligne `(replacement)`. Exemple : `sample/terraform-plan.json`, chargé par le bouton « Demo » de la page Upload.
+- le JSON d'`az deployment group what-if -o json` (format : [src/types.ts](src/types.ts)) ;
+- un plan Terraform, via `terraform show -json plan.tfplan` (ou `terragrunt show -json`), converti au format
+  du what-if ([src/lib/terraform.ts](src/lib/terraform.ts)).
+
+Le JSON se colle, se téléverse ou se charge par lien depuis la page `#/upload`, où le bouton « Demo » charge
+[un exemple](sample/terraform-plan.json). Les valeurs sensibles doivent déjà être masquées : les attributs `sensitive`
+s'affichent `(sensitive)`, les valeurs inconnues `(known after apply)`, et une ressource détruite puis recréée apparaît
+« Modified » avec une ligne `(replacement)`.
 
 ## Développer
 
