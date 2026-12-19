@@ -92,10 +92,9 @@ export default function App() {
   const [route, go] = useRoute()
   const [report, setReport] = useState<WhatIfReport>()
   const [error, setError] = useState<string>()
-  const [sample, setSample] = useState(false)
   const [query, setQuery] = useState('')
-  useEffect(() => { loadReport().then((x) => { setReport(x.report); setSample(x.sample) }).catch((e: Error) => setError(e.message)) }, [])
-  const load = (r: WhatIfReport) => { setReport(r); setSample(false); setError(undefined); go('') }
+  useEffect(() => { loadReport().then((x) => { setReport(x.report) }).catch((e: Error) => setError(e.message)) }, [])
+  const load = (r: WhatIfReport) => { setReport(r); setError(undefined); go('') }
 
   return (
     <>
@@ -104,7 +103,6 @@ export default function App() {
       <main className="mx-auto max-w-[96rem] space-y-6 px-4 py-5 sm:px-10 sm:py-8">
         {route === UPLOAD ? <LoadReport onLoad={load} /> : (
           <>
-            {sample && <p className="text-sm text-muted-foreground">Built-in sample shown.</p>}
             {error && !report ? <p className="text-sm text-muted-foreground">No report served with the site ({error}): <a className="underline" href={href(UPLOAD)}>load one</a>.</p>
               : report ? <Report r={report} query={query} onQuery={setQuery} /> : <p className="text-sm text-muted-foreground">Loading…</p>}
           </>
