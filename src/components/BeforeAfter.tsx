@@ -29,7 +29,7 @@ function Rows({ rows, same, hideSame }: { rows: Row[]; same: Row[]; hideSame: bo
   if (shown.length === 0) return null
   return (
     <div className="overflow-x-auto">
-      <table className="w-full table-fixed text-left text-xs">
+      <table className="w-full min-w-[34rem] table-fixed text-left text-xs">
         <colgroup><col className="w-24" /><col className="w-[40%]" /><col /><col /></colgroup>
         <thead className="border-b bg-muted text-muted-foreground">
           <tr><th className="w-24 p-2">Type</th><th className="p-2">Property</th><th className="p-2">Before</th><th className="p-2">After</th></tr>
@@ -78,17 +78,18 @@ export function BeforeAfter({ change, open, onToggle, query = '', hideSame = tru
             <span className="min-w-0">
               <span className="block truncate font-semibold">{resourceName(change.resourceId)}</span>
               {change.address && <span className="block truncate text-xs text-muted-foreground" title={change.address}>{change.address}</span>}
+              <span className="block truncate text-xs text-muted-foreground md:hidden">{[resourceType(change.resourceId), info].filter(Boolean).join(" · ")}</span>
             </span>
           </span>
         </td>
-        <td className="truncate px-2 py-2.5 text-xs text-muted-foreground">{resourceType(change.resourceId)}</td>
-        <td className="px-2 py-2.5 text-xs text-muted-foreground">{info}</td>
+        <td className="truncate px-2 py-2.5 text-xs text-muted-foreground max-md:invisible max-md:w-0 max-md:overflow-hidden max-md:!p-0">{resourceType(change.resourceId)}</td>
+        <td className="px-2 py-2.5 text-xs text-muted-foreground max-md:invisible max-md:w-0 max-md:overflow-hidden max-md:!p-0">{info}</td>
         <td className="py-2.5 pl-2 pr-3 text-right"><span className={`rounded border px-1.5 py-0.5 text-xs ${kind[1]}`}>{kind[0]}</span></td>
       </tr>
       {open && (
         <tr className="border-b bg-muted/20 last:border-b-0">
           <td colSpan={5} className="p-0">
-            <div className="border-t">
+            <div className="w-0 min-w-full border-t">
               <Rows rows={rows} same={same} hideSame={hideSame} />
               {count === 0 && <p className="px-3 py-2 text-xs text-muted-foreground">{NO_DETAIL[change.changeType] ? `Resource ${NO_DETAIL[change.changeType].toLowerCase()} by the what-if.` : 'No property to show for this resource.'}</p>}
             </div>

@@ -15,16 +15,16 @@ export function Header() {
   const [route] = useRoute()
   return (
     <header className="border-b-4 border-primary bg-header text-header-foreground">
-      <div className="mx-auto flex max-w-[96rem] items-center gap-4 px-10 py-5">
-        {LOGO ? <img src={LOGO} alt="" className="size-10 shrink-0 object-contain" /> : <span className="size-10 shrink-0 bg-primary" aria-hidden />}
+      <div className="mx-auto flex max-w-[96rem] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-10 sm:py-5">
+        {LOGO ? <img src={LOGO} alt="" className="size-8 shrink-0 object-contain sm:size-10" /> : <span className="size-8 shrink-0 bg-primary sm:size-10" aria-hidden />}
         <div className="min-w-0">
           <h1 className="text-xl font-bold leading-tight tracking-tight">
             <a href="#/" className="rounded-sm outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-primary">{TITLE}</a>
           </h1>
-          <p className="text-sm text-header-foreground/60">Before → after of the deployment, sensitive values masked</p>
+          <p className="hidden text-sm text-header-foreground/60 sm:block">Before → after of the deployment, sensitive values masked</p>
         </div>
-        <div className="ml-auto flex items-center gap-2">
-          <nav className="flex items-center gap-2">
+        <div className="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
+          <nav className="mr-auto flex items-center gap-2 sm:mr-0">
             {VIEWS.map(([label, target]) => {
               const active = (route === RAW ? RAW : route === UPLOAD ? UPLOAD : '') === target
               return (

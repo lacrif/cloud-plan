@@ -28,7 +28,7 @@ function Report({ r }: { r: WhatIfReport }) {
   if (r.changes.length === 0) {
     return <p className="text-sm text-muted-foreground">No resource in this what-if.</p>
   }
-  if (route === RAW) return <JsonView value={r} className="max-h-[75vh]" />
+  if (route === RAW) return <JsonView value={r} className="max-h-[75dvh]" />
   // Ressources modifiées d'abord, puis inchangées et ignorées.
   const changes = [...r.changes].sort((a, b) => Number(isNoop(a)) - Number(isNoop(b)))
   const q = query.trim().toLowerCase()
@@ -51,9 +51,9 @@ function Report({ r }: { r: WhatIfReport }) {
         onReset={() => { setQuery(''); setKinds([]); setPage(0) }} />
       <div className="overflow-x-auto rounded-lg border bg-card">
         <table className="w-full table-fixed text-left text-sm">
-          <colgroup><col className="w-8" /><col className="w-[28%]" /><col className="w-[30%]" /><col /><col className="w-28" /></colgroup>
+          <colgroup><col className="w-8" /><col className="md:w-[28%]" /><col className="w-0 md:w-[30%]" /><col className="w-0 md:w-auto" /><col className="w-24 sm:w-28" /></colgroup>
           <thead className="border-b bg-muted text-xs text-muted-foreground">
-            <tr><th className="py-2 pl-3" /><th className="p-2">Resource</th><th className="p-2">Type</th><th className="p-2">Properties</th><th className="py-2 pl-2 pr-3 text-right">Status</th></tr>
+            <tr><th className="py-2 pl-3" /><th className="p-2">Resource</th><th className="p-2 max-md:invisible max-md:w-0 max-md:overflow-hidden max-md:!p-0">Type</th><th className="p-2 max-md:invisible max-md:w-0 max-md:overflow-hidden max-md:!p-0">Properties</th><th className="py-2 pl-2 pr-3 text-right">Status</th></tr>
           </thead>
           <tbody>
             {visible.map((c) => (
@@ -64,13 +64,13 @@ function Report({ r }: { r: WhatIfReport }) {
         </table>
       </div>
       {shown.length > 0 && (
-        <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
+        <div className="flex flex-col gap-2 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:gap-3">
           <span aria-live="polite">{first + 1} - {first + visible.length} of {shown.length}</span>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <label className="flex items-center gap-1.5">
             Rows per page
             <select value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setPage(0) }} aria-label="Resources per page"
-              className="h-8 rounded-lg border bg-background px-2 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              className="h-9 rounded-lg border bg-background px-2 text-base text-foreground sm:h-8 sm:text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
               {PAGE_SIZES.map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
           </label>
@@ -97,7 +97,7 @@ export default function App() {
   return (
     <>
       <Header />
-      <main className="mx-auto max-w-[96rem] space-y-6 px-10 py-8">
+      <main className="mx-auto max-w-[96rem] space-y-6 px-4 py-5 sm:px-10 sm:py-8">
         {route === UPLOAD ? <LoadReport onLoad={load} /> : (
           <>
             {sample && <p className="text-sm text-muted-foreground">Built-in sample shown.</p>}

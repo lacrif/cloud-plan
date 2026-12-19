@@ -28,8 +28,8 @@ export function LoadReport({ onLoad }: { onLoad: (r: WhatIfReport) => void }) {
 
   return (
     <section className="space-y-3 rounded-lg border p-4">
-      <div className="flex items-center gap-2">
-        <h2 className="mr-2 text-sm font-semibold">Load a what-if or Terraform plan (JSON)</h2>
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="mr-2 w-full text-sm font-semibold sm:w-auto">Load a what-if or Terraform plan (JSON)</h2>
         {MODES.map((m) => (
           <Button key={m.id} size="sm" variant={mode === m.id ? 'default' : 'outline'} onClick={() => setMode(m.id)}>{m.label}</Button>
         ))}
@@ -37,7 +37,7 @@ export function LoadReport({ onLoad }: { onLoad: (r: WhatIfReport) => void }) {
       {mode === 'paste' && (
         <div className="space-y-2">
           <textarea value={text} onChange={(e) => setText(e.target.value)} placeholder='{"changes": [...]}  or  {"resource_changes": [...]}' spellCheck={false}
-            className="h-40 w-full rounded-md border bg-background p-2 font-mono text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+            className="h-40 w-full rounded-md border bg-background p-2 font-mono text-base outline-none sm:text-xs focus-visible:ring-2 focus-visible:ring-ring" />
           <Button size="sm" disabled={busy || !text.trim()} onClick={() => void run(() => parseReport(text))}>Show</Button>
         </div>
       )}
@@ -52,9 +52,9 @@ export function LoadReport({ onLoad }: { onLoad: (r: WhatIfReport) => void }) {
         </div>
       )}
       {mode === 'url' && (
-        <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); void run(() => loadReportFromUrl(url.trim())) }}>
+        <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); void run(() => loadReportFromUrl(url.trim())) }}>
           <input type="url" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…/whatif.json or plan.json"
-            className="h-8 min-w-0 flex-1 rounded-md border bg-background px-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+            className="h-9 min-w-0 flex-1 rounded-md border bg-background px-2 text-base outline-none sm:h-8 sm:text-sm focus-visible:ring-2 focus-visible:ring-ring" />
           <Button size="sm" type="submit" disabled={busy || !url.trim()}>Load</Button>
         </form>
       )}

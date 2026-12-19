@@ -34,14 +34,14 @@ export function Toolbar(p: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
   return (
-    <div className="sticky top-0 z-10 -mx-10 border-b bg-background/95 px-10 py-2.5 backdrop-blur">
+    <div className="z-10 -mx-4 border-b bg-background/95 px-4 py-2.5 backdrop-blur sm:sticky sm:top-0 sm:-mx-10 sm:px-10">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <div className="relative min-w-64 flex-1">
+        <div className="relative min-w-64 flex-1 max-sm:basis-full">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input ref={input} type="search" value={p.query} onChange={(e) => p.onQuery(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Escape') { p.onQuery(''); input.current?.blur() } }}
             placeholder="Filter resources, properties, values…  ( / )" aria-label="Filter"
-            className="h-8 w-full rounded-lg border bg-background pl-8 pr-8 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-search-cancel-button]:hidden" />
+            className="h-9 w-full rounded-lg border bg-background pl-8 pr-8 text-base outline-none sm:h-8 sm:text-sm focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-search-cancel-button]:hidden" />
           {p.query && (
             <button type="button" onClick={() => { p.onQuery(''); input.current?.focus() }} aria-label="Clear filter"
               className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground">

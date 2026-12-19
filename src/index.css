@@ -132,6 +132,7 @@
     @apply bg-background text-foreground;
     }
   html {
+    -webkit-text-size-adjust: 100%;
     @apply font-sans;
     }
 }
