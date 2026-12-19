@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { RAW, UPLOAD, href, useRoute } from '@/lib/route'
 import { InfoDialog } from '@/components/InfoDialog'
 import { SearchBox } from '@/components/SearchBox'
+import { PaletteSelect } from '@/components/PaletteSelect'
 import { ThemeToggle } from '@/components/ThemeToggle'
 
 // Aperçu (composants, par app), JSON complet, chargement. L'aperçu est la racine : #/ ou #/<app>.
@@ -16,7 +17,7 @@ const LOGO = import.meta.env.VITE_APP_LOGO as string | undefined
 const HEADER_BUTTON = 'border-header-foreground/25 bg-transparent text-header-foreground hover:bg-header-foreground/10 hover:text-header-foreground aria-expanded:bg-header-foreground/10 aria-expanded:text-header-foreground dark:bg-transparent dark:hover:bg-header-foreground/10'
 const ITEM = 'flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0'
 
-/** Menu burger à gauche du bandeau : vues (Preview, Raw, Upload), « How it works » et bascule jour / nuit. */
+/** Menu burger à gauche du bandeau : vues (Preview, Raw, Upload), « How it works », bascule jour / nuit et choix de la palette. */
 function BurgerMenu({ onInfo }: { onInfo: () => void }) {
   const [route] = useRoute()
   const [open, setOpen] = useState(false)
@@ -65,6 +66,8 @@ function BurgerMenu({ onInfo }: { onInfo: () => void }) {
             <Info className="text-muted-foreground" />How it works
           </button>
           <ThemeToggle className={ITEM} />
+          <div className="my-1.5 h-px bg-border" role="separator" />
+          <PaletteSelect itemClass={ITEM} />
         </nav>
       )}
     </div>
