@@ -10,8 +10,8 @@ import { ThemeToggle } from '@/components/ThemeToggle'
 // Aperçu (composants, par app), JSON complet, chargement. L'aperçu est la racine : #/ ou #/<app>.
 const VIEWS = [['Preview', '', Eye], ['Raw', RAW, Braces], ['Upload', UPLOAD, Upload]] as const
 
-// Titre et logo configurables au build (variables VITE_APP_TITLE et VITE_APP_LOGO, voir README) ; par défaut « Cloud Plan » et un carré de la couleur principale.
-const TITLE = import.meta.env.VITE_APP_TITLE || 'Cloud Plan'
+// Titre et logo configurables au build (variables VITE_APP_TITLE et VITE_APP_LOGO, voir README) ; par défaut « DiffSky » et un carré de la couleur principale.
+const TITLE = import.meta.env.VITE_APP_TITLE || 'DiffSky'
 const LOGO = import.meta.env.VITE_APP_LOGO as string | undefined
 
 const HEADER_BUTTON = 'border-header-foreground/25 bg-transparent text-header-foreground hover:bg-header-foreground/10 hover:text-header-foreground aria-expanded:bg-header-foreground/10 aria-expanded:text-header-foreground dark:bg-transparent dark:hover:bg-header-foreground/10'
