@@ -1,42 +1,100 @@
-import { buttonVariants } from '@/components/ui/button'
+import { useEffect, useId, useRef, useState } from 'react'
+import { Braces, Eye, Info, Menu, Upload, X } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { RAW, UPLOAD, href, useRoute } from '@/lib/route'
 import { InfoDialog } from '@/components/InfoDialog'
+import { SearchBox } from '@/components/SearchBox'
 import { ThemeToggle } from '@/components/ThemeToggle'
 
 // Aperçu (composants, par app), JSON complet, chargement. L'aperçu est la racine : #/ ou #/<app>.
-const VIEWS: [string, string][] = [['Preview', ''], ['Raw', RAW], ['Upload', UPLOAD]]
+const VIEWS = [['Preview', '', Eye], ['Raw', RAW, Braces], ['Upload', UPLOAD, Upload]] as const
 
 // Titre et logo configurables au build (variables VITE_APP_TITLE et VITE_APP_LOGO, voir README) ; par défaut « Cloud Plan » et un carré de la couleur principale.
 const TITLE = import.meta.env.VITE_APP_TITLE || 'Cloud Plan'
 const LOGO = import.meta.env.VITE_APP_LOGO as string | undefined
 
-/** Bandeau noir façon présentation : repère orange, titre, bascule jour / nuit. */
-export function Header() {
+const HEADER_BUTTON = 'border-header-foreground/25 bg-transparent text-header-foreground hover:bg-header-foreground/10 hover:text-header-foreground aria-expanded:bg-header-foreground/10 aria-expanded:text-header-foreground dark:bg-transparent dark:hover:bg-header-foreground/10'
+const ITEM = 'flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0'
+
+/** Menu burger à gauche du bandeau : vues (Preview, Raw, Upload) et « How it works ». */
+function BurgerMenu({ onInfo }: { onInfo: () => void }) {
   const [route] = useRoute()
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
+  const id = useId()
+  const current = route === RAW ? RAW : route === UPLOAD ? UPLOAD : ''
+
+  // Fermeture au clic en dehors, à Échap (le focus revient sur le bouton) et au changement de vue.
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); button.current?.focus() } }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    root.current?.querySelector<HTMLElement>('[aria-current="page"], a')?.focus()
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey) }
+  }, [open])
+  const [lastRoute, setLastRoute] = useState(route)
+  if (lastRoute !== route) { setLastRoute(route); setOpen(false) }
+
+  return (
+    <div ref={root} className="relative">
+      <Button ref={button} variant="outline" size="icon-lg" aria-label="Menu" title="Menu" aria-expanded={open} aria-controls={id}
+        onClick={() => setOpen((o) => !o)} className={HEADER_BUTTON}>
+        {open ? <X /> : <Menu />}
+      </Button>
+      {open && (
+        <nav id={id} aria-label="Views"
+          className="absolute left-0 top-full z-30 mt-2 w-56 rounded-xl border bg-card p-1.5 text-card-foreground shadow-xl">
+          <ul className="space-y-0.5">
+            {VIEWS.map(([label, target, Icon]) => {
+              const active = current === target
+              return (
+                <li key={label}>
+                  <a href={href(target)} aria-current={active ? 'page' : undefined} onClick={() => setOpen(false)}
+                    className={`${ITEM} ${active ? 'bg-primary/15 font-medium text-foreground' : ''}`}>
+                    <Icon className={active ? 'text-primary' : 'text-muted-foreground'} />{label}
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
+          <div className="my-1.5 h-px bg-border" role="separator" />
+          <button type="button" onClick={() => { setOpen(false); onInfo() }} className={ITEM}>
+            <Info className="text-muted-foreground" />How it works
+          </button>
+        </nav>
+      )}
+    </div>
+  )
+}
+
+interface Props {
+  /** Recherche affichée dans le bandeau (aperçu seulement). */
+  search?: { query: string; onQuery: (q: string) => void }
+}
+
+/** Bandeau noir façon présentation : menu, repère orange, titre, recherche, bascule jour / nuit. */
+export function Header({ search }: Props) {
+  const info = useRef<HTMLDialogElement>(null)
   return (
     <header className="border-b-4 border-primary bg-header text-header-foreground">
-      <div className="mx-auto flex max-w-[96rem] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-10 sm:py-5">
+      <div className="mx-auto flex max-w-[96rem] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:flex-nowrap sm:px-10 sm:py-5">
+        <BurgerMenu onInfo={() => info.current?.showModal()} />
         {LOGO ? <img src={LOGO} alt="" className="size-8 shrink-0 object-contain sm:size-10" /> : <span className="size-8 shrink-0 bg-primary sm:size-10" aria-hidden />}
         <div className="min-w-0">
           <h1 className="text-xl font-bold leading-tight tracking-tight">
             <a href="#/" className="rounded-sm outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-primary">{TITLE}</a>
           </h1>
-          <p className="hidden text-sm text-header-foreground/60 sm:block">Before → after of the deployment, sensitive values masked</p>
+          <p className="hidden text-sm text-header-foreground/60 lg:block">Before → after of the deployment, sensitive values masked</p>
         </div>
-        <div className="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
-          <nav className="mr-auto flex items-center gap-2 sm:mr-0">
-            {VIEWS.map(([label, target]) => {
-              const active = (route === RAW ? RAW : route === UPLOAD ? UPLOAD : '') === target
-              return (
-                <a key={label} href={href(target)} aria-current={active ? 'page' : undefined}
-                  className={buttonVariants({ variant: active ? 'default' : 'ghost', className: active ? 'border-primary' : 'border-header-foreground/25 text-header-foreground hover:bg-header-foreground/10 hover:text-header-foreground' })}>{label}</a>
-              )
-            })}
-          </nav>
-          <InfoDialog />
+        {search && <SearchBox {...search} className="order-last basis-full sm:order-none sm:ml-auto sm:max-w-xl sm:flex-1 sm:basis-auto" />}
+        <div className={`ml-auto shrink-0 ${search ? 'sm:ml-0' : ''}`}>
           <ThemeToggle />
         </div>
       </div>
+      <InfoDialog ref={info} />
     </header>
   )
 }

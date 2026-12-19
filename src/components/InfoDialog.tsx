@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { Info, X } from 'lucide-react'
+import type { RefObject } from 'react'
+import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 const BADGES = [
@@ -9,15 +9,10 @@ const BADGES = [
   ['Unchanged', 'bg-muted text-muted-foreground border-border', 'no difference, or ignored by the what-if'],
 ] as const
 
-/** Bouton « i » du bandeau : ouvre une fenêtre modale qui explique le fonctionnement du site. */
-export function InfoDialog() {
-  const ref = useRef<HTMLDialogElement>(null)
+/** Fenêtre modale qui explique le fonctionnement du site, ouverte depuis le menu du bandeau (`ref.current.showModal()`). */
+export function InfoDialog({ ref }: { ref: RefObject<HTMLDialogElement | null> }) {
   return (
     <>
-      <Button variant="outline" size="icon" onClick={() => ref.current?.showModal()} aria-label="How it works" title="How it works"
-        className="border-header-foreground/25 bg-transparent text-header-foreground hover:bg-header-foreground/10 hover:text-header-foreground dark:bg-transparent dark:hover:bg-header-foreground/10">
-        <Info />
-      </Button>
       <dialog ref={ref} aria-labelledby="info-title"
         onClick={(e) => { if (e.target === ref.current) ref.current.close() }}
         className="m-auto w-[min(40rem,calc(100vw-2rem))] rounded-xl border bg-card p-0 text-card-foreground shadow-xl backdrop:bg-black/50">
@@ -38,7 +33,7 @@ export function InfoDialog() {
             then recreated is Modified with a <em>(replacement)</em> row.
           </p>
           <section className="space-y-1">
-            <h3 className="font-semibold">Views</h3>
+            <h3 className="font-semibold">Views (menu ☰ at the top left)</h3>
             <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
               <li><strong className="text-foreground">Preview</strong>: one table row per resource, changed resources first.</li>
               <li><strong className="text-foreground">Raw</strong>: the full JSON of the report.</li>
@@ -64,7 +59,7 @@ export function InfoDialog() {
           <section className="space-y-1">
             <h3 className="font-semibold">Toolbar</h3>
             <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
-              <li><strong className="text-foreground">Filter</strong> (shortcut <kbd className="rounded border px-1 text-xs">/</kbd>, <kbd className="rounded border px-1 text-xs">Esc</kbd> to clear): searches resource names and types, property names and values.</li>
+              <li><strong className="text-foreground">Filter</strong> (search box in the top bar, shortcut <kbd className="rounded border px-1 text-xs">/</kbd>, <kbd className="rounded border px-1 text-xs">Esc</kbd> to clear): searches resource names and types, property names and values.</li>
               <li><strong className="text-foreground">Modified / Created / Deleted</strong>: show only these resources; they can be combined.</li>
               <li><strong className="text-foreground">Hide unchanged properties</strong>: show or hide the rows that did not change.</li>
               <li><strong className="text-foreground">Expand all / Collapse all</strong>: acts on the resources currently shown.</li>
