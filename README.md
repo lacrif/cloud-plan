@@ -64,5 +64,5 @@ Titre et logo se règlent au build, par variables d’environnement (du build ou
 
 | Variable | Rôle | Défaut |
 | --- | --- | --- |
-| `VITE_APP_TITLE` | titre du bandeau et de l'onglet | `Cloud Plan` |
+| `VITE_APP_TITLE` | titre du bandeau et de l'onglet | `DiffSky` |
 | `VITE_APP_LOGO` | logo du bandeau : fichier de `public/` (ex. `./logo.svg`) ou URL `https://` | carré orange (la couleur principale) |
