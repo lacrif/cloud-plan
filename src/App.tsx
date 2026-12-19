@@ -16,15 +16,17 @@ const PAGE_SIZES = [20, 50, 100] as const
 
 const isNoop = (c: ResourceChange) => c.changeType === 'NoChange' || c.changeType === 'Ignore'
 
-function Report({ r }: { r: WhatIfReport }) {
+function Report({ r, query, onQuery }: { r: WhatIfReport; query: string; onQuery: (q: string) => void }) {
   const [route] = useRoute()
   // Ressources dépliées par id (toutes repliées au départ).
   const [open, setOpen] = useState<Record<string, boolean>>({})
-  const [query, setQuery] = useState('')
   const [hideSame, setHideSame] = useState(true)
   const [kinds, setKinds] = useState<string[]>([])
   const [pageSize, setPageSize] = useState<number>(PAGE_SIZES[0])
   const [page, setPage] = useState(0)
+  // Nouvelle recherche (saisie dans le bandeau) : retour à la première page.
+  const [lastQuery, setLastQuery] = useState(query)
+  if (lastQuery !== query) { setLastQuery(query); setPage(0) }
   if (r.changes.length === 0) {
     return <p className="text-sm text-muted-foreground">No resource in this what-if.</p>
   }
@@ -44,11 +46,11 @@ function Report({ r }: { r: WhatIfReport }) {
   const setAll = (v: boolean) => setOpen(Object.fromEntries(visible.map((c) => [c.resourceId, v])))
   return (
     <div className="space-y-3">
-      <Toolbar query={query} onQuery={(v) => { setQuery(v); setPage(0) }} kinds={kinds} onKinds={(v) => { setKinds(v); setPage(0) }}
+      <Toolbar kinds={kinds} onKinds={(v) => { setKinds(v); setPage(0) }}
         hideSame={hideSame} onHideSame={setHideSame}
         counts={Object.fromEntries(KINDS.map(([t]) => [t, changes.filter((c) => c.changeType === t).length]))}
         allOpen={allOpen} onToggleAll={() => setAll(!allOpen)} filtered={filtered}
-        onReset={() => { setQuery(''); setKinds([]); setPage(0) }} />
+        onReset={() => { onQuery(''); setKinds([]); setPage(0) }} />
       <div className="overflow-x-auto rounded-lg border bg-card">
         <table className="w-full table-fixed text-left text-sm">
           <colgroup><col className="w-8" /><col className="md:w-[28%]" /><col className="w-0 md:w-[30%]" /><col className="w-0 md:w-auto" /><col className="w-24 sm:w-28" /></colgroup>
@@ -91,18 +93,20 @@ export default function App() {
   const [report, setReport] = useState<WhatIfReport>()
   const [error, setError] = useState<string>()
   const [sample, setSample] = useState(false)
+  const [query, setQuery] = useState('')
   useEffect(() => { loadReport().then((x) => { setReport(x.report); setSample(x.sample) }).catch((e: Error) => setError(e.message)) }, [])
   const load = (r: WhatIfReport) => { setReport(r); setSample(false); setError(undefined); go('') }
 
   return (
     <>
-      <Header />
+      {/* La recherche du bandeau ne sert que dans l'aperçu d'un rapport chargé. */}
+      <Header search={route !== RAW && route !== UPLOAD && report && report.changes.length > 0 ? { query, onQuery: setQuery } : undefined} />
       <main className="mx-auto max-w-[96rem] space-y-6 px-4 py-5 sm:px-10 sm:py-8">
         {route === UPLOAD ? <LoadReport onLoad={load} /> : (
           <>
             {sample && <p className="text-sm text-muted-foreground">Built-in sample shown.</p>}
             {error && !report ? <p className="text-sm text-muted-foreground">No report served with the site ({error}): <a className="underline" href={href(UPLOAD)}>load one</a>.</p>
-              : report ? <Report r={report} /> : <p className="text-sm text-muted-foreground">Loading…</p>}
+              : report ? <Report r={report} query={query} onQuery={setQuery} /> : <p className="text-sm text-muted-foreground">Loading…</p>}
           </>
         )}
       </main>
