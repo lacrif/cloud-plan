@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Braces, Eye, Info, Menu, Upload, X } from 'lucide-react'
+import { Braces, Eye, Info, Menu, Search, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { RAW, UPLOAD, href, useRoute } from '@/lib/route'
 import { InfoDialog } from '@/components/InfoDialog'
@@ -79,6 +79,14 @@ interface Props {
 /** Bandeau noir façon présentation : menu, repère orange, titre, recherche. */
 export function Header({ search }: Props) {
   const info = useRef<HTMLDialogElement>(null)
+  const bar = useRef<HTMLDivElement>(null)
+  // Sur mobile (< sm), la recherche est réduite à une icône qui déplie le champ sur une 2e ligne ; sur ordinateur, le champ est toujours visible.
+  const [searchOpen, setSearchOpen] = useState(false)
+  const toggleSearch = () => {
+    const next = !searchOpen
+    setSearchOpen(next)
+    if (next) requestAnimationFrame(() => bar.current?.querySelector('input')?.focus())
+  }
   return (
     <header className="border-b-4 border-primary bg-header text-header-foreground">
       <div className="mx-auto flex max-w-[96rem] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:flex-nowrap sm:px-10 sm:py-5">
@@ -90,7 +98,18 @@ export function Header({ search }: Props) {
           </h1>
           <p className="hidden text-sm text-header-foreground/60 lg:block">Before → after of the deployment, sensitive values masked</p>
         </div>
-        {search && <SearchBox {...search} className="basis-full sm:ml-auto sm:max-w-xl sm:flex-1 sm:basis-auto" />}
+        {search && (
+          <Button variant="outline" size="icon-lg" aria-label={searchOpen ? 'Close search' : 'Search'} title="Search" aria-expanded={searchOpen}
+            onClick={toggleSearch} className={`relative ml-auto sm:hidden ${HEADER_BUTTON}`}>
+            {searchOpen ? <X /> : <Search />}
+            {!searchOpen && search.query && <span className="absolute right-1 top-1 size-2 rounded-full bg-primary" aria-hidden />}
+          </Button>
+        )}
+        {search && (
+          <div ref={bar} className={`order-last basis-full sm:order-none sm:ml-auto sm:block sm:max-w-xl sm:flex-1 sm:basis-auto ${searchOpen ? '' : 'max-sm:hidden'}`}>
+            <SearchBox {...search} />
+          </div>
+        )}
       </div>
       <InfoDialog ref={info} />
     </header>
