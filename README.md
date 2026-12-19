@@ -34,6 +34,12 @@ docker build -t cloud-plan .
 docker run --rm -p 8080:8080 cloud-plan
 ```
 
+## GitHub Pages
+
+Le workflow [pages.yml](.github/workflows/pages.yml) publie le site, avec les données de démonstration, à chaque push sur `main` :
+<https://lacrif.github.io/cloud-plan/>. Le site utilise une base relative et un routage par fragment (`#/upload`), il fonctionne
+donc sous ce préfixe.
+
 ## Release
 
 Une release se crée en poussant un tag `vX.Y.Z` sur `main` :
