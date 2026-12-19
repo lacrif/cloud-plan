@@ -54,7 +54,7 @@ Images sur Docker Hub (`lacrif/cloud-plan`) : `edge` à chaque push sur `main`
 
 Le thème est celui de shadcn : des variables CSS dans [src/index.css](src/index.css), un bloc `:root` (mode jour) et un bloc
 `.dark` (mode nuit). Pour changer les couleurs, remplacer ces valeurs (le CSS produit par le générateur de thèmes de
-ui.shadcn.com convient) : `--primary` et `--primary-foreground` pour la couleur principale, `--radius` pour les bords. Le bandeau
+ui.shadcn.com convient) : `--primary` et `--primary-foreground` pour la couleur principale (orange par défaut, `oklch(0.705 0.192 50)`, avec un texte noir), `--radius` pour les bords (`0.5rem`). Le bandeau
 du haut a ses propres variables, `--header` et `--header-foreground` (noir et blanc par défaut). Les teintes des badges
 Created / Modified / Deleted sont fixes.
 
@@ -63,4 +63,4 @@ Titre et logo se règlent au build, par variables d’environnement (du build ou
 | Variable | Rôle | Défaut |
 | --- | --- | --- |
 | `VITE_APP_TITLE` | titre du bandeau et de l'onglet | `Cloud Plan` |
-| `VITE_APP_LOGO` | logo du bandeau : fichier de `public/` (ex. `./logo.svg`) ou URL `https://` | carré de la couleur principale |
+| `VITE_APP_LOGO` | logo du bandeau : fichier de `public/` (ex. `./logo.svg`) ou URL `https://` | carré orange (la couleur principale) |
