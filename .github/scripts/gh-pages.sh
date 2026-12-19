@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Met à jour la branche gh-pages, source de GitHub Pages :
 #   gh-pages.sh root <dossier>   publie le site officiel à la racine (les previews pr-* sont conservées)
+#   Chaque publication ajoute version.txt (commit déployé), consultable à côté du site.
 #   gh-pages.sh pr <n> <dossier> publie la preview de la PR n sous pr-<n>/
 #   gh-pages.sh remove <n>       supprime la preview de la PR n
 # Variables : GITHUB_TOKEN, GITHUB_REPOSITORY (ou GH_PAGES_REMOTE pour viser un autre dépôt, utile aux essais).
@@ -32,11 +33,13 @@ case "$mode" in
   root)
     find . -mindepth 1 -maxdepth 1 ! -name .git ! -name 'pr-*' -exec rm -rf {} +
     cp -a "$src"/. .
+    echo "${GITHUB_SHA:-local}" > version.txt
     ;;
   pr)
     rm -rf "pr-$pr"
     mkdir "pr-$pr"
     cp -a "$src"/. "pr-$pr"/
+    echo "${GITHUB_SHA:-local}" > "pr-$pr/version.txt"
     ;;
   remove)
     rm -rf "pr-$pr"
