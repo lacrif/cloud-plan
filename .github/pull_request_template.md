@@ -1,14 +1,29 @@
 <!-- markdownlint-disable-file MD041 -->
-## Changement
+## Description
 
-<!-- Quoi et pourquoi. -->
+<!-- Quoi et pourquoi, en quelques lignes. -->
 
-## Vérifications
+## Type de changement
+
+- [ ] `feat` : nouvelle fonctionnalité
+- [ ] `fix` : correction de bug
+- [ ] `refactor` / `perf`
+- [ ] `docs` / `ci` / `chore` / `build` / `test`
+- [ ] Changement cassant (`!` ou `BREAKING CHANGE:`)
+
+## Liens
+
+<!-- Issue liée : Closes #123. -->
+
+## Tests
+
+<!-- Comment c'est vérifié : captures d'écran pour l'interface, URL de preview Vercel. -->
+
+## Checklist
 
 Voir [CONTRIBUTING.md](/CONTRIBUTING.md).
 
-- [ ] Contrôles de la CI réussis (yamllint, site, Markdown, image, secrets)
-- [ ] Titre et commits au format Conventional Commits
-- [ ] Documentation à jour (README)
-- [ ] Étiquette de la pull request posée (catégorie de la release)
-- [ ] Fusion avec squash, branche supprimée
+- [ ] `npm run build && npm run lint` passent et la CI est verte
+- [ ] Le titre suit Conventional Commits (PR fusionnée en squash)
+- [ ] Documentation à jour (README) si nécessaire
+- [ ] Aucun secret ni donnée sensible dans le diff
