@@ -16,7 +16,7 @@ const LOGO = import.meta.env.VITE_APP_LOGO as string | undefined
 const HEADER_BUTTON = 'border-header-foreground/25 bg-transparent text-header-foreground hover:bg-header-foreground/10 hover:text-header-foreground aria-expanded:bg-header-foreground/10 aria-expanded:text-header-foreground dark:bg-transparent dark:hover:bg-header-foreground/10'
 const ITEM = 'flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0'
 
-/** Menu burger à gauche du bandeau : vues (Preview, Raw, Upload) et « How it works ». */
+/** Menu burger à gauche du bandeau : vues (Preview, Raw, Upload), « How it works » et bascule jour / nuit. */
 function BurgerMenu({ onInfo }: { onInfo: () => void }) {
   const [route] = useRoute()
   const [open, setOpen] = useState(false)
@@ -64,6 +64,7 @@ function BurgerMenu({ onInfo }: { onInfo: () => void }) {
           <button type="button" onClick={() => { setOpen(false); onInfo() }} className={ITEM}>
             <Info className="text-muted-foreground" />How it works
           </button>
+          <ThemeToggle className={ITEM} />
         </nav>
       )}
     </div>
@@ -75,7 +76,7 @@ interface Props {
   search?: { query: string; onQuery: (q: string) => void }
 }
 
-/** Bandeau noir façon présentation : menu, repère orange, titre, recherche, bascule jour / nuit. */
+/** Bandeau noir façon présentation : menu, repère orange, titre, recherche. */
 export function Header({ search }: Props) {
   const info = useRef<HTMLDialogElement>(null)
   return (
@@ -89,10 +90,7 @@ export function Header({ search }: Props) {
           </h1>
           <p className="hidden text-sm text-header-foreground/60 lg:block">Before → after of the deployment, sensitive values masked</p>
         </div>
-        {search && <SearchBox {...search} className="order-last basis-full sm:order-none sm:ml-auto sm:max-w-xl sm:flex-1 sm:basis-auto" />}
-        <div className={`ml-auto shrink-0 ${search ? 'sm:ml-0' : ''}`}>
-          <ThemeToggle />
-        </div>
+        {search && <SearchBox {...search} className="basis-full sm:ml-auto sm:max-w-xl sm:flex-1 sm:basis-auto" />}
       </div>
       <InfoDialog ref={info} />
     </header>
