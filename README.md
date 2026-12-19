@@ -3,7 +3,7 @@
 [![CI](https://github.com/lacrif/diffsky/actions/workflows/ci.yml/badge.svg)](https://github.com/lacrif/diffsky/actions/workflows/ci.yml)
 [![Release](https://github.com/lacrif/diffsky/actions/workflows/release.yml/badge.svg)](https://github.com/lacrif/diffsky/actions/workflows/release.yml)
 [![Dernière release](https://img.shields.io/github/v/release/lacrif/diffsky)](https://github.com/lacrif/diffsky/releases)
-[![Docker Hub](https://img.shields.io/docker/v/lacrif/cloud-plan?sort=semver&label=docker)](https://hub.docker.com/r/lacrif/cloud-plan)
+[![Docker Hub](https://img.shields.io/docker/v/lacrif/diffsky?sort=semver&label=docker)](https://hub.docker.com/r/lacrif/diffsky)
 [![Licence MIT](https://img.shields.io/github/license/lacrif/diffsky)](LICENSE)
 [![Vercel](https://img.shields.io/badge/d%C3%A9mo-Vercel-black?logo=vercel)](https://diffsky.vercel.app/)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg)](https://www.conventionalcommits.org)
@@ -48,7 +48,7 @@ docker build -t diffsky .
 docker run --rm -p 8080:8080 diffsky
 ```
 
-Images sur Docker Hub (`lacrif/cloud-plan`) : `edge` à chaque push sur `main`
+Images sur Docker Hub (`lacrif/diffsky`) : `edge` à chaque push sur `main`
 ([docker-publish.yml](.github/workflows/docker-publish.yml), qui synchronise aussi ce README avec la page Docker Hub),
 `X.Y.Z`, `X.Y`, `X` et `latest` à chaque release.
 

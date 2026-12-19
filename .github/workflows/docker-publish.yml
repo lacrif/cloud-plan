@@ -1,4 +1,4 @@
-# Publie l’image lacrif/cloud-plan sur Docker Hub à chaque push sur main (tags : edge et sha court),
+# Publie l’image lacrif/diffsky sur Docker Hub à chaque push sur main (tags : edge et sha court),
 # ou à la demande. Les versions X.Y.Z et latest sont publiées par release.yml.
 name: Docker Hub
 
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  IMAGE: lacrif/cloud-plan
+  IMAGE: lacrif/diffsky
 
 jobs:
   publish:
