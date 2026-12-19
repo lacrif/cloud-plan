@@ -7,6 +7,6 @@ COPY . .
 # Données de démonstration chargées par le site.
 RUN npm run sample && npm run build
 
-FROM nginxinc/nginx-unprivileged:1.29-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 8080
