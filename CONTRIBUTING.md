@@ -21,5 +21,12 @@ Format Conventional Commits. Exemple : `fix: corrige l'affichage des variables m
 
 ## Release
 
-Automatique, à chaque push sur `main` (voir le [README](README.md#release)) : seuls les commits `feat` et `fix` (et
+Automatique, à chaque push sur `main`  : seuls les commits `feat` et `fix` (et
 assimilés) fusionnés publient une version ; sinon rien n’est créé.
+
+Secrets du dépôt à créer (Settings > Secrets and variables > Actions) :
+
+| Secret | Rôle |
+| --- | --- |
+| `DOCKERHUB_USERNAME` | compte ou organisation Docker Hub |
+| `DOCKERHUB_TOKEN` | jeton d’accès Docker Hub (lecture et écriture) |
