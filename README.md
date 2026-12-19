@@ -45,7 +45,7 @@ s’appuient sur [gh-pages.sh](.github/scripts/gh-pages.sh) :
   (<https://lacrif.github.io/cloud-plan/pr-1/> pour la PR 1), met le lien en commentaire de la PR et supprime la preview à
   la fermeture. Les PR venant d’un fork sont ignorées.
 
-Le fichier `version.txt` à côté du site (`/version.txt`, `/pr-<n>/version.txt`) donne le commit déployé.
+Le fichier `version.txt` à côté du site (`/version.txt`, `/pr-<n>/version.txt`) donne le commit déployé et la date de publication.
 
 Réglage à faire une fois (Settings > Pages) : *Source* = *Deploy from a branch*, branche `gh-pages`, dossier `/ (root)`.
 
