@@ -34,22 +34,16 @@ docker build -t cloud-plan .
 docker run --rm -p 8080:8080 cloud-plan
 ```
 
-## GitHub Pages
+## Vercel
 
-Le site, avec les données de démonstration, est publié sur la branche `gh-pages`, source de GitHub Pages, par deux workflows qui
-s’appuient sur [gh-pages.sh](.github/scripts/gh-pages.sh) :
+Le site, avec l’exemple embarqué, est déployé par l’intégration Git de Vercel (aucun workflow) :
 
-- [pages.yml](.github/workflows/pages.yml) publie le site officiel à la racine à chaque push sur `main` :
-  <https://lacrif.github.io/cloud-plan/> ;
-- [preview.yml](.github/workflows/preview.yml) publie une preview pour chaque pull request sous `pr-<n>/`
-  (<https://lacrif.github.io/cloud-plan/pr-1/> pour la PR 1), met le lien en commentaire de la PR et supprime la preview à
-  la fermeture. Les PR venant d’un fork sont ignorées.
+- **Production** : chaque push sur `main` met à jour <https://cloud-plan.vercel.app/> ;
+- **Preview** : chaque pull request et chaque branche reçoit sa propre URL, dont le lien est commenté sur la PR par Vercel.
 
-Le fichier `version.txt` à côté du site (`/version.txt`, `/pr-<n>/version.txt`) donne le commit déployé et la date de publication.
-
-Réglage à faire une fois (Settings > Pages) : *Source* = *Deploy from a branch*, branche `gh-pages`, dossier `/ (root)`.
-
-Le site utilise une base relative et un routage par fragment (`#/upload`), il fonctionne donc sous ces préfixes.
+Vercel détecte Vite (`npm run build`, dossier `dist`). Le site utilise une base relative et un routage par fragment (`#/upload`).
+Par défaut, la protection Vercel Authentication demande une connexion Vercel pour voir les previews ; elle se règle dans
+Project Settings > Deployment Protection.
 
 ## Release
 
