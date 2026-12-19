@@ -1,11 +1,11 @@
-# cloud-plan
+# DiffSky
 
-[![CI](https://github.com/lacrif/cloud-plan/actions/workflows/ci.yml/badge.svg)](https://github.com/lacrif/cloud-plan/actions/workflows/ci.yml)
-[![Release](https://github.com/lacrif/cloud-plan/actions/workflows/release.yml/badge.svg)](https://github.com/lacrif/cloud-plan/actions/workflows/release.yml)
-[![Dernière release](https://img.shields.io/github/v/release/lacrif/cloud-plan)](https://github.com/lacrif/cloud-plan/releases)
+[![CI](https://github.com/lacrif/diffsky/actions/workflows/ci.yml/badge.svg)](https://github.com/lacrif/diffsky/actions/workflows/ci.yml)
+[![Release](https://github.com/lacrif/diffsky/actions/workflows/release.yml/badge.svg)](https://github.com/lacrif/diffsky/actions/workflows/release.yml)
+[![Dernière release](https://img.shields.io/github/v/release/lacrif/diffsky)](https://github.com/lacrif/diffsky/releases)
 [![Docker Hub](https://img.shields.io/docker/v/lacrif/cloud-plan?sort=semver&label=docker)](https://hub.docker.com/r/lacrif/cloud-plan)
-[![Licence MIT](https://img.shields.io/github/license/lacrif/cloud-plan)](LICENSE)
-[![Vercel](https://img.shields.io/badge/d%C3%A9mo-Vercel-black?logo=vercel)](https://cloud-plan.vercel.app/)
+[![Licence MIT](https://img.shields.io/github/license/lacrif/diffsky)](LICENSE)
+[![Vercel](https://img.shields.io/badge/d%C3%A9mo-Vercel-black?logo=vercel)](https://diffsky.vercel.app/)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg)](https://www.conventionalcommits.org)
 
 Visualisez le résultat d'un déploiement avant de l'appliquer : chaque ressource est un accordéon qui montre
@@ -36,7 +36,7 @@ le build de l’image Docker et gitleaks. Règles de contribution : [CONTRIBUTIN
 
 **Vercel** (intégration Git, aucun workflow), avec l’exemple embarqué :
 
-- production : chaque push sur `main` met à jour <https://cloud-plan.vercel.app/> ;
+- production : chaque push sur `main` met à jour <https://diffsky.vercel.app/> ;
 - preview : chaque PR et chaque branche a sa propre URL, commentée sur la PR. La protection Vercel Authentication
   s’ajuste dans Project Settings > Deployment Protection.
 
@@ -44,8 +44,8 @@ le build de l’image Docker et gitleaks. Règles de contribution : [CONTRIBUTIN
 sur le port 8080.
 
 ```bash
-docker build -t cloud-plan .
-docker run --rm -p 8080:8080 cloud-plan
+docker build -t diffsky .
+docker run --rm -p 8080:8080 diffsky
 ```
 
 Images sur Docker Hub (`lacrif/cloud-plan`) : `edge` à chaque push sur `main`

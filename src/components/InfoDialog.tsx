@@ -22,7 +22,7 @@ export function InfoDialog({ ref }: { ref: RefObject<HTMLDialogElement | null> }
         </div>
         <div className="max-h-[70vh] space-y-4 overflow-y-auto px-5 py-4 text-sm">
           <p>
-            Cloud Plan shows the <em>before → after</em> of an Azure deployment, read from the JSON of{' '}
+            DiffSky shows the <em>before → after</em> of an Azure deployment, read from the JSON of{' '}
             <code className="rounded bg-muted px-1 py-0.5 text-xs">az deployment group what-if -o json</code>. Sensitive values are masked.
           </p>
           <p className="text-muted-foreground">
