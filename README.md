@@ -21,6 +21,10 @@ Le JSON se colle, se téléverse ou se charge par lien depuis la page `#/upload`
 s'affichent `(sensitive)`, les valeurs inconnues `(known after apply)`, et une ressource détruite puis recréée apparaît
 « Modified » avec une ligne `(replacement)`.
 
+**Lien direct** : `https://diffsky.vercel.app/?url=https://…/plan.json` télécharge et affiche le fichier distant au
+chargement. Le serveur qui l'héberge doit autoriser le CORS (raw GitHub, Gist, blob public) ; une URL privée ou
+authentifiée échoue avec un message d'erreur et un lien vers le chargement manuel.
+
 ## Développer
 
 ```bash

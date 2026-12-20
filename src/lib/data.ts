@@ -40,6 +40,7 @@ export async function loadReport(): Promise<{ report: WhatIfReport; sample: bool
 
 /** Rapport à une URL web (le serveur doit autoriser le CORS). */
 export async function loadReportFromUrl(url: string): Promise<WhatIfReport> {
+  if (!/^https?:\/\//i.test(url)) throw new Error('only http(s) links are supported')
   let r: Response
   try { r = await fetch(url, { cache: 'no-cache' }) } catch { throw new Error('link unreachable (network or CORS)') }
   if (!r.ok) throw new Error(`${r.status} ${r.statusText}`.trim())
