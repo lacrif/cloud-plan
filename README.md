@@ -34,8 +34,18 @@ change (Vercel, Docker Hub). Pour l'activer :
 1. Dans GitLab (*Admin > Applications*, ou *Paramètres > Applications* d'un groupe ou d'un utilisateur), créer une application
    **non confidentielle** (décocher *Confidential*), scope `read_api`, avec pour *Redirect URI* l'adresse exacte du site
    (ex. `https://pages.gitlab.example.com/diffsky/`, avec le `/` final si le site en a un).
-2. Définir au build `VITE_GITLAB_URL` (ex. `https://gitlab.example.com`) et `VITE_GITLAB_CLIENT_ID` (l'*Application ID*),
-   par exemple en variables CI/CD du job GitLab Pages.
+2. Renseigner `VITE_GITLAB_URL` (ex. `https://gitlab.example.com`) et `VITE_GITLAB_CLIENT_ID` (l'*Application ID*) :
+   - **en priorité, dans un fichier `.env.local`** à la racine (ignoré par git, lu par `npm run dev` et `npm run build`) :
+
+     ```text
+     VITE_GITLAB_URL=https://gitlab.example.com
+     VITE_GITLAB_CLIENT_ID=<Application ID>
+     ```
+
+   - sinon, en variables d'environnement : sous Linux, macOS ou WSL, sur la même ligne que la commande
+     (`VITE_GITLAB_URL=https://… VITE_GITLAB_CLIENT_ID=… npm run dev`) ; sous PowerShell,
+     `$env:VITE_GITLAB_URL="https://…"; $env:VITE_GITLAB_CLIENT_ID="…"; npm run dev` ; en CI, variables CI/CD du job
+     GitLab Pages. Elles l'emportent sur `.env.local`.
 3. Le menu affiche alors « Sign in with GitLab ». Un lien `?url=` vers ce GitLab (API, ou lien « fichier brut »
    `…/-/raw/<branche>/<fichier>`, converti en appel d'API) est téléchargé avec le jeton ; si le chargement échoue, le message
    d'erreur propose de se connecter.
