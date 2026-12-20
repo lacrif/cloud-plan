@@ -26,7 +26,7 @@ chargement. Le serveur qui l'héberge doit autoriser le CORS (raw GitHub, Gist, 
 authentifiée échoue avec un message d'erreur et un lien vers le chargement manuel (sauf sur un GitLab configuré, voir
 ci-dessous).
 
-### Connexion GitLab (GitLab on-premise, dépôts internes)
+## Connexion GitLab (GitLab on-premise, dépôts internes)
 
 Le site reste 100 % statique : « Sign in with GitLab » utilise OAuth 2 avec PKCE, sans secret. Sans configuration, rien ne
 change (Vercel, Docker Hub). Pour l'activer :
