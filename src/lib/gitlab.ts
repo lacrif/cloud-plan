@@ -87,9 +87,26 @@ export async function handleGitlabCallback(): Promise<string | undefined> {
   } catch { return 'GitLab sign-in failed (network or CORS)' }
 }
 
-/** Vrai si l'adresse vise le GitLab configuré. */
+/**
+ * Lien d'artefact servi par GitLab Pages (https://<groupe>.pages.<hôte GitLab>/-/<projet>/-/jobs/<id>/artifacts/<fichier>) :
+ * renvoie l'appel d'API équivalent (jobs/<id>/artifacts/<fichier>), sinon undefined. Le lien Pages lui-même exige une session
+ * Pages et ne se télécharge pas depuis le navigateur ; l'API accepte le jeton et le CORS.
+ */
+function pagesArtifactApi(u: URL): string | undefined {
+  if (!gitlabEnabled || !u.hostname.endsWith(`.pages.${new URL(GITLAB_ORIGIN).hostname}`)) return
+  const m = /^\/-\/(.+?)\/-\/jobs\/(\d+)\/artifacts\/(.+)$/.exec(u.pathname)
+  if (!m) return
+  const [, project, job, file] = m
+  const path = decodeURIComponent(file).split('/').map(encodeURIComponent).join('/')
+  return `${BASE}/api/v4/projects/${encodeURIComponent(decodeURIComponent(project))}/jobs/${job}/artifacts/${path}`
+}
+
+/** Vrai si l'adresse vise le GitLab configuré (ou un artefact de ses Pages, converti en appel d'API). */
 export function isGitlabUrl(url: string): boolean {
-  try { return gitlabEnabled && new URL(url).origin === GITLAB_ORIGIN } catch { return false }
+  try {
+    const u = new URL(url)
+    return gitlabEnabled && (u.origin === GITLAB_ORIGIN || pagesArtifactApi(u) !== undefined)
+  } catch { return false }
 }
 
 /**
@@ -100,6 +117,8 @@ export function gitlabRequest(url: string): { url: string; headers: Record<strin
   if (!isGitlabUrl(url)) return { url, headers: {} }
   const token = gitlabToken()
   const u = new URL(url)
+  const artifact = pagesArtifactApi(u)
+  if (artifact) return { url: artifact, headers: token ? { Authorization: `Bearer ${token}` } : {} }
   const m = /^(.*?)\/([^/].*?)\/-\/(?:raw|blob)\/([^/]+)\/(.+)$/.exec(decodeURIComponent(u.pathname))
   const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {}
   if (!m) return { url, headers }
