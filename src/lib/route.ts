@@ -18,6 +18,7 @@ export function useRoute(): [string, (route: string) => void] {
 
 export const href = (route: string) => `#/${encodeURIComponent(route)}`
 
-/** Vues de la barre de navigation hors aperçu : JSON complet (#/raw) et chargement (#/upload). */
+/** Vues de la barre de navigation hors aperçu : JSON complet (#/raw), chargement (#/upload) et aide (#/help). */
 export const RAW = 'raw'
 export const UPLOAD = 'upload'
+export const HELP = 'help'

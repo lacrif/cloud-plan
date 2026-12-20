@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { RAW, UPLOAD, href, useRoute } from '@/lib/route'
+import { HELP, RAW, UPLOAD, href, useRoute } from '@/lib/route'
 import { Header } from '@/components/Header'
 import { JsonView } from '@/components/JsonView'
 import { BeforeAfter } from '@/components/BeforeAfter'
+import { Help } from '@/components/Help'
 import { LoadReport } from '@/components/LoadReport'
 import { KINDS, Toolbar } from '@/components/Toolbar'
-import { loadReport } from '@/lib/data'
+import { loadReport, loadReportFromUrl } from '@/lib/data'
 import { resourceMatches } from '@/lib/whatif'
 import type { ResourceChange } from '@/lib/whatif'
 import type { WhatIfReport } from '@/types'
@@ -92,18 +93,32 @@ export default function App() {
   const [route, go] = useRoute()
   const [report, setReport] = useState<WhatIfReport>()
   const [error, setError] = useState<string>()
+  // Rapport demandé par le paramètre ?url=… (échec : message dédié, sans repli sur l'exemple).
+  const [remote, setRemote] = useState<{ url: string; error?: string } | undefined>(() => {
+    const u = new URLSearchParams(location.search).get('url')?.trim()
+    return u ? { url: u } : undefined
+  })
   const [query, setQuery] = useState('')
-  useEffect(() => { loadReport().then((x) => { setReport(x.report) }).catch((e: Error) => setError(e.message)) }, [])
+  useEffect(() => {
+    if (remote) {
+      loadReportFromUrl(remote.url).then(setReport).catch((e: Error) => setRemote({ url: remote.url, error: e.message }))
+      return
+    }
+    loadReport().then((x) => { setReport(x.report) }).catch((e: Error) => setError(e.message))
+    // Chargement unique au démarrage.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const load = (r: WhatIfReport) => { setReport(r); setError(undefined); go('') }
 
   return (
     <>
       {/* La recherche du bandeau ne sert que dans l'aperçu d'un rapport chargé. */}
-      <Header search={route !== RAW && route !== UPLOAD && report && report.changes.length > 0 ? { query, onQuery: setQuery } : undefined} />
+      <Header search={route !== RAW && route !== UPLOAD && route !== HELP && report && report.changes.length > 0 ? { query, onQuery: setQuery } : undefined} />
       <main className="mx-auto max-w-[96rem] space-y-6 px-4 pb-5 pt-1 sm:px-10 sm:pb-8 sm:pt-2">
-        {route === UPLOAD ? <LoadReport onLoad={load} /> : (
+        {route === HELP ? <Help /> : route === UPLOAD ? <LoadReport onLoad={load} /> : (
           <>
-            {error && !report ? <p className="text-sm text-muted-foreground">No report served with the site ({error}): <a className="underline" href={href(UPLOAD)}>load one</a>.</p>
+            {remote?.error && !report ? <p role="alert" className="text-sm text-destructive">Could not load <span className="break-all font-mono">{remote.url}</span>: {remote.error}. <a className="underline" href={href(UPLOAD)}>Load a report manually</a>.</p>
+              : error && !report ? <p className="text-sm text-muted-foreground">No report served with the site ({error}): <a className="underline" href={href(UPLOAD)}>load one</a>.</p>
               : report ? <Report r={report} query={query} onQuery={setQuery} /> : <p className="text-sm text-muted-foreground">Loading…</p>}
           </>
         )}
