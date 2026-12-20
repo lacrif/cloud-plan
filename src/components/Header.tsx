@@ -1,14 +1,13 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Braces, Eye, Info, Menu, Search, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { RAW, UPLOAD, href, useRoute } from '@/lib/route'
-import { InfoDialog } from '@/components/InfoDialog'
+import { HELP, RAW, UPLOAD, href, useRoute } from '@/lib/route'
 import { SearchBox } from '@/components/SearchBox'
 import { PaletteSelect } from '@/components/PaletteSelect'
 import { ThemeToggle } from '@/components/ThemeToggle'
 
 // Aperçu (composants, par app), JSON complet, chargement. L'aperçu est la racine : #/ ou #/<app>.
-const VIEWS = [['Preview', '', Eye], ['Raw', RAW, Braces], ['Upload', UPLOAD, Upload]] as const
+const VIEWS = [['Preview', '', Eye], ['Raw', RAW, Braces], ['Upload', UPLOAD, Upload], ['Help', HELP, Info]] as const
 
 // Titre et logo configurables au build (variables VITE_APP_TITLE et VITE_APP_LOGO, voir README) ; par défaut « DiffSky » et un carré de la couleur principale.
 const TITLE = import.meta.env.VITE_APP_TITLE || 'DiffSky'
@@ -26,14 +25,14 @@ const GithubMark = ({ className }: { className?: string }) => (
 const HEADER_BUTTON = 'border-header-foreground/25 bg-transparent text-header-foreground hover:bg-header-foreground/10 hover:text-header-foreground aria-expanded:bg-header-foreground/10 aria-expanded:text-header-foreground dark:bg-transparent dark:hover:bg-header-foreground/10'
 const ITEM = 'flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0'
 
-/** Menu burger à gauche du bandeau : vues (Preview, Raw, Upload), bascule jour / nuit, sous-menu Theme (palettes) puis « How it works ». */
-function BurgerMenu({ onInfo }: { onInfo: () => void }) {
+/** Menu burger à gauche du bandeau : vues (Preview, Raw, Upload, Help), bascule jour / nuit, sous-menu Theme (palettes). */
+function BurgerMenu() {
   const [route] = useRoute()
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   const id = useId()
-  const current = route === RAW ? RAW : route === UPLOAD ? UPLOAD : ''
+  const current = route === RAW || route === UPLOAD || route === HELP ? route : ''
 
   // Fermeture au clic en dehors, à Échap (le focus revient sur le bouton) et au changement de vue.
   useEffect(() => {
@@ -74,9 +73,6 @@ function BurgerMenu({ onInfo }: { onInfo: () => void }) {
           <ThemeToggle className={ITEM} />
           <PaletteSelect itemClass={ITEM} />
           <div className="my-1.5 h-px bg-border" role="separator" />
-          <button type="button" onClick={() => { setOpen(false); onInfo() }} className={ITEM}>
-            <Info className="text-muted-foreground" />How it works
-          </button>
           <a href={REPO} target="_blank" rel="noopener noreferrer" className={ITEM}>
             <GithubMark className="text-muted-foreground" />Source code on GitHub
           </a>
@@ -93,7 +89,6 @@ interface Props {
 
 /** Bandeau noir façon présentation : menu, repère orange, titre, recherche. */
 export function Header({ search }: Props) {
-  const info = useRef<HTMLDialogElement>(null)
   const bar = useRef<HTMLDivElement>(null)
   // Sur mobile (< sm), la recherche est réduite à une icône qui déplie le champ sur une 2e ligne ; sur ordinateur, le champ est toujours visible.
   const [searchOpen, setSearchOpen] = useState(false)
@@ -105,7 +100,7 @@ export function Header({ search }: Props) {
   return (
     <header className="border-b-4 border-primary bg-header text-header-foreground">
       <div className="mx-auto flex max-w-[96rem] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:flex-nowrap sm:px-10 sm:py-5">
-        <BurgerMenu onInfo={() => info.current?.showModal()} />
+        <BurgerMenu />
         {LOGO ? <img src={LOGO} alt="" className="size-8 shrink-0 object-contain sm:size-10" /> : <span className="size-8 shrink-0 bg-primary sm:size-10" aria-hidden />}
         <div className="min-w-0">
           <h1 className="text-xl font-bold leading-tight tracking-tight">
@@ -126,7 +121,6 @@ export function Header({ search }: Props) {
           </div>
         )}
       </div>
-      <InfoDialog ref={info} />
     </header>
   )
 }

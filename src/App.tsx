@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { RAW, UPLOAD, href, useRoute } from '@/lib/route'
+import { HELP, RAW, UPLOAD, href, useRoute } from '@/lib/route'
 import { Header } from '@/components/Header'
 import { JsonView } from '@/components/JsonView'
 import { BeforeAfter } from '@/components/BeforeAfter'
+import { Help } from '@/components/Help'
 import { LoadReport } from '@/components/LoadReport'
 import { KINDS, Toolbar } from '@/components/Toolbar'
 import { loadReport, loadReportFromUrl } from '@/lib/data'
@@ -112,9 +113,9 @@ export default function App() {
   return (
     <>
       {/* La recherche du bandeau ne sert que dans l'aperçu d'un rapport chargé. */}
-      <Header search={route !== RAW && route !== UPLOAD && report && report.changes.length > 0 ? { query, onQuery: setQuery } : undefined} />
+      <Header search={route !== RAW && route !== UPLOAD && route !== HELP && report && report.changes.length > 0 ? { query, onQuery: setQuery } : undefined} />
       <main className="mx-auto max-w-[96rem] space-y-6 px-4 pb-5 pt-1 sm:px-10 sm:pb-8 sm:pt-2">
-        {route === UPLOAD ? <LoadReport onLoad={load} /> : (
+        {route === HELP ? <Help /> : route === UPLOAD ? <LoadReport onLoad={load} /> : (
           <>
             {remote?.error && !report ? <p role="alert" className="text-sm text-destructive">Could not load <span className="break-all font-mono">{remote.url}</span>: {remote.error}. <a className="underline" href={href(UPLOAD)}>Load a report manually</a>.</p>
               : error && !report ? <p className="text-sm text-muted-foreground">No report served with the site ({error}): <a className="underline" href={href(UPLOAD)}>load one</a>.</p>
