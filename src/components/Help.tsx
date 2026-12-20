@@ -66,7 +66,7 @@ export function Help() {
         <pre className="overflow-x-auto rounded-md bg-muted p-3 text-xs">{`${location.origin}${location.pathname}?url=https://example.com/plan.json`}</pre>
         <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
           <li>The file is a what-if (<code className={CODE}>az deployment group what-if -o json</code>) or a Terraform plan (<code className={CODE}>terraform show -json</code>).</li>
-          <li>The server hosting the file must allow CORS: a raw GitHub file, a Gist or a public blob works, a private or authenticated URL does not.</li>
+          <li>The server hosting the file must allow CORS: a raw GitHub file, a Gist or a public blob works, a private or authenticated URL does not (except on the GitLab this site is configured for: use <em>Sign in with GitLab</em> in the menu, then the link, including a GitLab raw-file link, is fetched with your access).</li>
           <li>If the link cannot be loaded, the error is shown with a link to the Upload view.</li>
           <li>Encode the link if it has its own parameters (<code className={CODE}>?url=https%3A%2F%2F…</code>).</li>
         </ul>

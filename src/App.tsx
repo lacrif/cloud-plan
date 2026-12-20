@@ -8,6 +8,7 @@ import { BeforeAfter } from '@/components/BeforeAfter'
 import { Help } from '@/components/Help'
 import { LoadReport } from '@/components/LoadReport'
 import { KINDS, Toolbar } from '@/components/Toolbar'
+import { gitlabEnabled, gitlabRequired, gitlabSignIn, gitlabSignedIn } from '@/lib/gitlab'
 import { loadReport, loadReportFromUrl } from '@/lib/data'
 import { resourceMatches } from '@/lib/whatif'
 import type { ResourceChange } from '@/lib/whatif'
@@ -90,7 +91,7 @@ function Report({ r, query, onQuery }: { r: WhatIfReport; query: string; onQuery
   )
 }
 
-export default function App() {
+export default function App({ authError }: { authError?: string }) {
   const [route, go] = useRoute()
   const [report, setReport] = useState<WhatIfReport>()
   const [error, setError] = useState<string>()
@@ -111,14 +112,25 @@ export default function App() {
   }, [])
   const load = (r: WhatIfReport) => { setReport(r); setError(undefined); go('') }
 
+  if (gitlabRequired && !gitlabSignedIn()) return (
+    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
+      <h1 className="text-xl font-bold">Sign in required</h1>
+      {authError && <p role="alert" className="text-sm text-destructive">{authError}</p>}
+      <p className="text-sm text-muted-foreground">This site is reserved for GitLab users.</p>
+      <button type="button" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={() => void gitlabSignIn()}>Sign in with GitLab</button>
+    </main>
+  )
+
   return (
     <>
       {/* La recherche du bandeau ne sert que dans l'aperçu d'un rapport chargé. */}
       <Header search={route !== RAW && route !== UPLOAD && route !== HELP && report && report.changes.length > 0 ? { query, onQuery: setQuery } : undefined} />
       <main className="mx-auto max-w-[96rem] space-y-6 px-4 pb-5 pt-1 sm:px-10 sm:pb-8 sm:pt-2">
+        {authError && <p role="alert" className="text-sm text-destructive">{authError}</p>}
         {route === HELP ? <Help /> : route === UPLOAD ? <LoadReport onLoad={load} /> : (
           <>
-            {remote?.error && !report ? <p role="alert" className="text-sm text-destructive">Could not load <span className="break-all font-mono">{remote.url}</span>: {remote.error}. <a className="underline" href={href(UPLOAD)}>Load a report manually</a>.</p>
+            {remote?.error && !report ? <p role="alert" className="text-sm text-destructive">Could not load <span className="break-all font-mono">{remote.url}</span>: {remote.error}. <a className="underline" href={href(UPLOAD)}>Load a report manually</a>.
+              {gitlabEnabled && !gitlabSignedIn() && <> If the file is on the private GitLab, <button type="button" className="underline" onClick={() => void gitlabSignIn()}>sign in with GitLab</button>.</>}</p>
               : error && !report ? <p className="text-sm text-muted-foreground">No report served with the site ({error}): <a className="underline" href={href(UPLOAD)}>load one</a>.</p>
               : report ? <Report r={report} query={query} onQuery={setQuery} /> : <p className="text-sm text-muted-foreground">Loading…</p>}
           </>

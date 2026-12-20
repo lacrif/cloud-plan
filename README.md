@@ -23,7 +23,39 @@ s'affichent `(sensitive)`, les valeurs inconnues `(known after apply)`, et une r
 
 **Lien direct** : `https://diffsky.vercel.app/?url=https://…/plan.json` télécharge et affiche le fichier distant au
 chargement. Le serveur qui l'héberge doit autoriser le CORS (raw GitHub, Gist, blob public) ; une URL privée ou
-authentifiée échoue avec un message d'erreur et un lien vers le chargement manuel.
+authentifiée échoue avec un message d'erreur et un lien vers le chargement manuel (sauf sur un GitLab configuré, voir
+ci-dessous).
+
+## Connexion GitLab (GitLab on-premise, dépôts internes)
+
+Le site reste 100 % statique : « Sign in with GitLab » utilise OAuth 2 avec PKCE, sans secret. Sans configuration, rien ne
+change (Vercel, Docker Hub). Pour l'activer :
+
+1. Dans GitLab (*Admin > Applications*, ou *Paramètres > Applications* d'un groupe ou d'un utilisateur), créer une application
+   **non confidentielle** (décocher *Confidential*), scope `read_api`, avec pour *Redirect URI* l'adresse exacte du site
+   (ex. `https://pages.gitlab.example.com/diffsky/`, avec le `/` final si le site en a un).
+2. Renseigner `VITE_GITLAB_URL` (ex. `https://gitlab.example.com`) et `VITE_GITLAB_CLIENT_ID` (l'*Application ID*) :
+   - **en priorité, dans un fichier `.env.local`** à la racine (ignoré par git, lu par `npm run dev` et `npm run build`) :
+
+     ```text
+     VITE_GITLAB_URL=https://gitlab.example.com
+     VITE_GITLAB_CLIENT_ID=<Application ID>
+     ```
+
+   - sinon, en variables d'environnement : sous Linux, macOS ou WSL, sur la même ligne que la commande
+     (`VITE_GITLAB_URL=https://… VITE_GITLAB_CLIENT_ID=… npm run dev`) ; sous PowerShell,
+     `$env:VITE_GITLAB_URL="https://…"; $env:VITE_GITLAB_CLIENT_ID="…"; npm run dev` ; en CI, variables CI/CD du job
+     GitLab Pages. Elles l'emportent sur `.env.local`.
+3. Le menu affiche alors « Sign in with GitLab ». Un lien `?url=` vers ce GitLab (API, ou lien « fichier brut »
+   `…/-/raw/<branche>/<fichier>`, converti en appel d'API) est téléchargé avec le jeton ; si le chargement échoue, le message
+   d'erreur propose de se connecter.
+
+Un lien `?url=` qui vise ce GitLab renvoie directement vers la page de connexion GitLab si on n'est pas connecté (une seule
+tentative par onglet). Avec `VITE_GITLAB_REQUIRED=true`, la connexion est obligatoire : une page « Sign in required » remplace
+le site tant qu'on n'est pas connecté (contrôle côté navigateur : il ne protège pas les fichiers servis avec le site).
+
+Le jeton est gardé en `sessionStorage` (disparaît à la fermeture de l'onglet) et n'est envoyé qu'au domaine de
+`VITE_GITLAB_URL`. Le GitLab doit autoriser le CORS depuis l'adresse du site (c'est le cas de `/oauth/token` et de l'API).
 
 ## Développer
 
@@ -70,4 +102,7 @@ Titre et logo se règlent au build, par variables d’environnement (du build ou
 | Variable | Rôle | Défaut |
 | --- | --- | --- |
 | `VITE_APP_TITLE` | titre du bandeau et de l'onglet | `DiffSky` |
+| `VITE_GITLAB_URL` | adresse du GitLab pour la connexion OAuth (voir « Connexion GitLab ») | connexion désactivée |
+| `VITE_GITLAB_CLIENT_ID` | *Application ID* de l'application GitLab non confidentielle | connexion désactivée |
+| `VITE_GITLAB_REQUIRED` | `true` : page de connexion GitLab obligatoire avant d'afficher le site | `false` |
 | `VITE_APP_LOGO` | logo du bandeau : fichier de `public/` (ex. `./logo.svg`) ou URL `https://` | carré orange (la couleur principale) |

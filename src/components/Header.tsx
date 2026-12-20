@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Braces, Eye, Info, Menu, Search, Upload, X } from 'lucide-react'
+import { Braces, Eye, Info, LogIn, LogOut, Menu, Search, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { HELP, RAW, UPLOAD, href, useRoute } from '@/lib/route'
 import { SearchBox } from '@/components/SearchBox'
 import { PaletteSelect } from '@/components/PaletteSelect'
+import { gitlabEnabled, gitlabSignIn, gitlabSignOut, gitlabSignedIn } from '@/lib/gitlab'
 import { ThemeToggle } from '@/components/ThemeToggle'
 
 // Aperçu (composants, par app), JSON complet, chargement. L'aperçu est la racine : #/ ou #/<app>.
@@ -72,6 +73,14 @@ function BurgerMenu() {
           <div className="my-1.5 h-px bg-border" role="separator" />
           <ThemeToggle className={ITEM} />
           <PaletteSelect itemClass={ITEM} />
+          {gitlabEnabled && (
+            <>
+              <div className="my-1.5 h-px bg-border" role="separator" />
+              {gitlabSignedIn()
+                ? <button type="button" className={ITEM} onClick={() => { gitlabSignOut(); location.reload() }}><LogOut className="text-muted-foreground" />Sign out of GitLab</button>
+                : <button type="button" className={ITEM} onClick={() => void gitlabSignIn()}><LogIn className="text-muted-foreground" />Sign in with GitLab</button>}
+            </>
+          )}
           <div className="my-1.5 h-px bg-border" role="separator" />
           <a href={REPO} target="_blank" rel="noopener noreferrer" className={ITEM}>
             <GithubMark className="text-muted-foreground" />Source code on GitHub

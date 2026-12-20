@@ -1,3 +1,4 @@
+import { gitlabRequest } from '@/lib/gitlab'
 import { isTerraformPlan, isTerraformPlans, planToChanges } from '@/lib/terraform'
 import type { WhatIfReport } from '@/types'
 
@@ -38,11 +39,12 @@ export async function loadReport(): Promise<{ report: WhatIfReport; sample: bool
   }
 }
 
-/** Rapport à une URL web (le serveur doit autoriser le CORS). */
+/** Rapport à une URL web (le serveur doit autoriser le CORS ; le jeton GitLab n'est joint que pour le GitLab configuré). */
 export async function loadReportFromUrl(url: string): Promise<WhatIfReport> {
   if (!/^https?:\/\//i.test(url)) throw new Error('only http(s) links are supported')
+  const req = gitlabRequest(url)
   let r: Response
-  try { r = await fetch(url, { cache: 'no-cache' }) } catch { throw new Error('link unreachable (network or CORS)') }
+  try { r = await fetch(req.url, { cache: 'no-cache', headers: req.headers }) } catch { throw new Error('link unreachable (network or CORS)') }
   if (!r.ok) throw new Error(`${r.status} ${r.statusText}`.trim())
   return parseReport(await r.text())
 }
