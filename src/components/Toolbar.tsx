@@ -1,4 +1,5 @@
-import { ChevronsDownUp, ChevronsUpDown } from 'lucide-react'
+import { useState } from 'react'
+import { ChevronsDownUp, ChevronsUpDown, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export const KINDS = [
@@ -25,9 +26,16 @@ interface Props {
 
 /** Barre d'outils collante (la recherche est dans le bandeau) : filtres par type de changement, options, résultat. */
 export function Toolbar(p: Props) {
+  // Sur téléphone, les options sont regroupées derrière un seul bouton de menu.
+  const [menu, setMenu] = useState(false)
+  const active = p.kinds.length + (p.level > 0 ? 1 : 0) + (p.hideSame ? 0 : 1)
   return (
     <div className="z-10 -mx-4 border-b bg-background/95 px-4 py-2.5 backdrop-blur sm:sticky sm:top-0 sm:-mx-10 sm:px-10">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <Button variant="outline" size="sm" className="sm:hidden" aria-expanded={menu} aria-controls="table-options" onClick={() => setMenu(!menu)}>
+        <SlidersHorizontal />
+        Filters{active > 0 && <span className="ml-1 rounded-full bg-primary px-1.5 text-xs text-primary-foreground">{active}</span>}
+      </Button>
+      <div id="table-options" className={`${menu ? 'mt-2 flex' : 'hidden'} flex-wrap items-center gap-x-3 gap-y-2 sm:mt-0 sm:flex`}>
         <div className="flex items-center gap-1.5" role="group" aria-label="Change type">
           {KINDS.map(([type, label, dot]) => {
             const on = p.kinds.includes(type)
