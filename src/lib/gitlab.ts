@@ -88,14 +88,14 @@ export function isGitlabUrl(url: string): boolean {
 
 /**
  * Adresse à télécharger et en-têtes à joindre. Un lien « fichier brut » de GitLab (…/-/raw/<ref>/<chemin>) passe par l'API
- * (repository/files/…/raw), qui accepte le jeton et autorise le CORS ; les autres adresses ne reçoivent jamais le jeton.
+ * (repository/files/…/raw), qui accepte le jeton et autorise le CORS (même sans connexion, pour un projet public) ; le jeton n'est joint qu'au GitLab configuré.
  */
 export function gitlabRequest(url: string): { url: string; headers: Record<string, string> } {
-  const token = isGitlabUrl(url) ? gitlabToken() : undefined
-  if (!token) return { url, headers: {} }
+  if (!isGitlabUrl(url)) return { url, headers: {} }
+  const token = gitlabToken()
   const u = new URL(url)
   const m = /^(.*?)\/([^/].*?)\/-\/(?:raw|blob)\/([^/]+)\/(.+)$/.exec(decodeURIComponent(u.pathname))
-  const headers = { Authorization: `Bearer ${token}` }
+  const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {}
   if (!m) return { url, headers }
   const [, prefix, project, ref, file] = m
   return {
