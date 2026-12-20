@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Braces, Eye, Info, Menu, Search, Upload, X } from 'lucide-react'
+import { Braces, Code, Eye, Info, Menu, Search, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { RAW, UPLOAD, href, useRoute } from '@/lib/route'
 import { InfoDialog } from '@/components/InfoDialog'
@@ -13,6 +13,8 @@ const VIEWS = [['Preview', '', Eye], ['Raw', RAW, Braces], ['Upload', UPLOAD, Up
 // Titre et logo configurables au build (variables VITE_APP_TITLE et VITE_APP_LOGO, voir README) ; par défaut « DiffSky » et un carré de la couleur principale.
 const TITLE = import.meta.env.VITE_APP_TITLE || 'DiffSky'
 const LOGO = import.meta.env.VITE_APP_LOGO as string | undefined
+
+const REPO = 'https://github.com/lacrif/diffsky'
 
 const HEADER_BUTTON = 'border-header-foreground/25 bg-transparent text-header-foreground hover:bg-header-foreground/10 hover:text-header-foreground aria-expanded:bg-header-foreground/10 aria-expanded:text-header-foreground dark:bg-transparent dark:hover:bg-header-foreground/10'
 const ITEM = 'flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm outline-none hover:bg-muted focus-visible:bg-muted focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0'
@@ -68,6 +70,9 @@ function BurgerMenu({ onInfo }: { onInfo: () => void }) {
           <button type="button" onClick={() => { setOpen(false); onInfo() }} className={ITEM}>
             <Info className="text-muted-foreground" />How it works
           </button>
+          <a href={REPO} target="_blank" rel="noopener noreferrer" className={ITEM}>
+            <Code className="text-muted-foreground" />Source code on GitHub
+          </a>
         </nav>
       )}
     </div>
