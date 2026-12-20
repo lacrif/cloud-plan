@@ -40,6 +40,10 @@ change (Vercel, Docker Hub). Pour l'activer :
    `…/-/raw/<branche>/<fichier>`, converti en appel d'API) est téléchargé avec le jeton ; si le chargement échoue, le message
    d'erreur propose de se connecter.
 
+Un lien `?url=` qui vise ce GitLab renvoie directement vers la page de connexion GitLab si on n'est pas connecté (une seule
+tentative par onglet). Avec `VITE_GITLAB_REQUIRED=true`, la connexion est obligatoire : une page « Sign in required » remplace
+le site tant qu'on n'est pas connecté (contrôle côté navigateur : il ne protège pas les fichiers servis avec le site).
+
 Le jeton est gardé en `sessionStorage` (disparaît à la fermeture de l'onglet) et n'est envoyé qu'au domaine de
 `VITE_GITLAB_URL`. Le GitLab doit autoriser le CORS depuis l'adresse du site (c'est le cas de `/oauth/token` et de l'API).
 
@@ -90,4 +94,5 @@ Titre et logo se règlent au build, par variables d’environnement (du build ou
 | `VITE_APP_TITLE` | titre du bandeau et de l'onglet | `DiffSky` |
 | `VITE_GITLAB_URL` | adresse du GitLab pour la connexion OAuth (voir « Connexion GitLab ») | connexion désactivée |
 | `VITE_GITLAB_CLIENT_ID` | *Application ID* de l'application GitLab non confidentielle | connexion désactivée |
+| `VITE_GITLAB_REQUIRED` | `true` : page de connexion GitLab obligatoire avant d'afficher le site | `false` |
 | `VITE_APP_LOGO` | logo du bandeau : fichier de `public/` (ex. `./logo.svg`) ou URL `https://` | carré orange (la couleur principale) |

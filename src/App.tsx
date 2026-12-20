@@ -8,7 +8,7 @@ import { BeforeAfter } from '@/components/BeforeAfter'
 import { Help } from '@/components/Help'
 import { LoadReport } from '@/components/LoadReport'
 import { KINDS, Toolbar } from '@/components/Toolbar'
-import { gitlabEnabled, gitlabSignIn, gitlabSignedIn } from '@/lib/gitlab'
+import { gitlabEnabled, gitlabRequired, gitlabSignIn, gitlabSignedIn } from '@/lib/gitlab'
 import { loadReport, loadReportFromUrl } from '@/lib/data'
 import { resourceMatches } from '@/lib/whatif'
 import type { ResourceChange } from '@/lib/whatif'
@@ -111,6 +111,15 @@ export default function App({ authError }: { authError?: string }) {
     // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const load = (r: WhatIfReport) => { setReport(r); setError(undefined); go('') }
+
+  if (gitlabRequired && !gitlabSignedIn()) return (
+    <main className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
+      <h1 className="text-xl font-bold">Sign in required</h1>
+      {authError && <p role="alert" className="text-sm text-destructive">{authError}</p>}
+      <p className="text-sm text-muted-foreground">This site is reserved for GitLab users.</p>
+      <button type="button" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground" onClick={() => void gitlabSignIn()}>Sign in with GitLab</button>
+    </main>
+  )
 
   return (
     <>

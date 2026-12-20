@@ -7,6 +7,7 @@ const CLIENT_ID = ((import.meta.env.VITE_GITLAB_CLIENT_ID as string | undefined)
 const SCOPE = 'read_api'
 const PENDING = 'diffsky.gitlab.pending'
 const TOKEN = 'diffsky.gitlab.token'
+const TRIED = 'diffsky.gitlab.tried'
 
 /** Origine du GitLab configuré (« » si la connexion est désactivée ou mal configurée). */
 export const GITLAB_ORIGIN = (() => {
@@ -15,6 +16,9 @@ export const GITLAB_ORIGIN = (() => {
 })()
 
 export const gitlabEnabled = GITLAB_ORIGIN !== ''
+
+/** Connexion obligatoire (VITE_GITLAB_REQUIRED=true) : le site n'affiche rien tant qu'on n'est pas connecté. */
+export const gitlabRequired = gitlabEnabled && String(import.meta.env.VITE_GITLAB_REQUIRED).trim().toLowerCase() === 'true'
 
 /** Adresse de retour enregistrée dans l'application GitLab : celle du site, sans paramètre ni fragment. */
 const redirectUri = () => location.origin + location.pathname
@@ -40,6 +44,7 @@ export function gitlabSignOut() { sessionStorage.removeItem(TOKEN) }
 /** Redirige vers GitLab ; au retour, handleGitlabCallback() ramène sur la page courante (paramètre ?url= compris). */
 export async function gitlabSignIn() {
   if (!gitlabEnabled) return
+  sessionStorage.setItem(TRIED, '1')
   const verifier = random(48)
   const state = random(16)
   sessionStorage.setItem(PENDING, JSON.stringify({ verifier, state, back: location.href }))
@@ -64,6 +69,7 @@ export async function handleGitlabCallback(): Promise<string | undefined> {
   const pending = JSON.parse(raw) as { verifier: string; state: string; back: string }
   if (pending.state !== state) return
   sessionStorage.removeItem(PENDING)
+  sessionStorage.removeItem(TRIED)
   history.replaceState(null, '', pending.back)
   if (p.has('error')) return `GitLab sign-in failed: ${p.get('error_description') || p.get('error')}`
   try {
@@ -102,4 +108,17 @@ export function gitlabRequest(url: string): { url: string; headers: Record<strin
     url: `${u.origin}${prefix}/api/v4/projects/${encodeURIComponent(project)}/repository/files/${encodeURIComponent(file)}/raw?ref=${encodeURIComponent(ref)}`,
     headers,
   }
+}
+
+/**
+ * Connexion automatique au démarrage : si la connexion est obligatoire, ou si ?url= vise le GitLab configuré, et qu'on n'est
+ * pas connecté, redirige vers GitLab. Une seule tentative par onglet tant qu'elle n'a pas abouti (pas de boucle de redirections).
+ * Renvoie true si une redirection est en cours.
+ */
+export async function autoGitlabSignIn(): Promise<boolean> {
+  if (!gitlabEnabled || gitlabSignedIn() || sessionStorage.getItem(TRIED)) return false
+  const u = new URLSearchParams(location.search).get('url')?.trim()
+  if (!gitlabRequired && !(u && isGitlabUrl(u))) return false
+  await gitlabSignIn()
+  return true
 }
