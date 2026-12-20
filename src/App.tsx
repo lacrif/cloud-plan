@@ -22,6 +22,7 @@ function Report({ r, query, onQuery }: { r: WhatIfReport; query: string; onQuery
   // Ressources dépliées par id (toutes repliées au départ).
   const [open, setOpen] = useState<Record<string, boolean>>({})
   const [hideSame, setHideSame] = useState(true)
+  const [level, setLevel] = useState(0)
   const [kinds, setKinds] = useState<string[]>([])
   const [pageSize, setPageSize] = useState<number>(PAGE_SIZES[0])
   const [page, setPage] = useState(0)
@@ -48,7 +49,7 @@ function Report({ r, query, onQuery }: { r: WhatIfReport; query: string; onQuery
   return (
     <div className="space-y-3">
       <Toolbar kinds={kinds} onKinds={(v) => { setKinds(v); setPage(0) }}
-        hideSame={hideSame} onHideSame={setHideSame}
+        hideSame={hideSame} onHideSame={setHideSame} level={level} onLevel={setLevel}
         counts={Object.fromEntries(KINDS.map(([t]) => [t, changes.filter((c) => c.changeType === t).length]))}
         allOpen={allOpen} onToggleAll={() => setAll(!allOpen)} filtered={filtered}
         onReset={() => { onQuery(''); setKinds([]); setPage(0) }} />
@@ -60,7 +61,7 @@ function Report({ r, query, onQuery }: { r: WhatIfReport; query: string; onQuery
           </thead>
           <tbody>
             {visible.map((c) => (
-              <BeforeAfter key={c.resourceId} change={c} query={q} hideSame={hideSame} open={isOpen(c.resourceId)}
+              <BeforeAfter key={c.resourceId} change={c} query={q} hideSame={hideSame} level={level} open={isOpen(c.resourceId)}
                 onToggle={() => setOpen((o) => ({ ...o, [c.resourceId]: !isOpen(c.resourceId) }))} />
             ))}
           </tbody>

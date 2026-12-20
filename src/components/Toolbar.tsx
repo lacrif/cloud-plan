@@ -7,12 +7,16 @@ export const KINDS = [
   ['Delete', 'Deleted', 'bg-red-500'],
 ] as const
 
+const LEVELS = [0, 1, 2, 3, 4] as const
+
 interface Props {
   kinds: string[]
   onKinds: (k: string[]) => void
   counts: Record<string, number>
   hideSame: boolean
   onHideSame: (v: boolean) => void
+  level: number
+  onLevel: (n: number) => void
   allOpen: boolean
   onToggleAll: () => void
   filtered: boolean
@@ -40,6 +44,14 @@ export function Toolbar(p: Props) {
         <label className="flex cursor-pointer items-center gap-1.5 text-sm">
           <input type="checkbox" checked={p.hideSame} onChange={(e) => p.onHideSame(e.target.checked)} className="size-4 accent-primary" />
           Hide unchanged properties
+        </label>
+
+        <label className="flex items-center gap-1.5 text-sm">
+          Group properties
+          <select value={p.level} onChange={(e) => p.onLevel(Number(e.target.value))} aria-label="Property grouping level"
+            className="h-9 rounded-lg border bg-background px-2 text-base text-foreground sm:h-8 sm:text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            {LEVELS.map((n) => <option key={n} value={n}>{n === 0 ? 'Level 0 (no grouping)' : `Level ${n}`}</option>)}
+          </select>
         </label>
 
         <Button variant="outline" size="sm" onClick={p.onToggleAll} title={p.allOpen ? 'Collapse all shown resources' : 'Expand all shown resources'}>
