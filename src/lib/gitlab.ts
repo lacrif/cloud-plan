@@ -87,19 +87,47 @@ export async function handleGitlabCallback(): Promise<string | undefined> {
   } catch { return 'GitLab sign-in failed (network or CORS)' }
 }
 
-/** Vrai si l'adresse vise le GitLab configuré. */
+/**
+ * Lien d'artefact servi par GitLab Pages (https://<groupe racine>.pages.<hôte GitLab>/-/<projet sans le groupe racine>/-/jobs/<id>/artifacts/<fichier>) :
+ * renvoie l'appel d'API équivalent (jobs/<id>/artifacts/<fichier>, le groupe racine étant le premier libellé de l'hôte), sinon undefined. Le lien Pages lui-même exige une session
+ * Pages et ne se télécharge pas depuis le navigateur ; l'API accepte le jeton et le CORS.
+ */
+function pagesArtifactApi(u: URL): string | undefined {
+  const suffix = `.pages.${new URL(GITLAB_ORIGIN).hostname}`
+  if (!gitlabEnabled || !u.hostname.endsWith(suffix)) return
+  const m = /^\/-\/(.+?)\/-\/jobs\/(\d+)\/artifacts\/(.+)$/.exec(u.pathname)
+  if (!m) return
+  const [, project, job, file] = m
+  // Le premier libellé de l'hôte est le groupe racine, absent du chemin du lien.
+  const full = `${u.hostname.slice(0, -suffix.length)}/${decodeURIComponent(project)}`
+  const path = decodeURIComponent(file).split('/').map(encodeURIComponent).join('/')
+  return `${BASE}/api/v4/projects/${encodeURIComponent(full)}/jobs/${job}/artifacts/${path}`
+}
+
+/** Vrai si l'adresse vise le GitLab configuré (ou un artefact de ses Pages, converti en appel d'API). */
 export function isGitlabUrl(url: string): boolean {
-  try { return gitlabEnabled && new URL(url).origin === GITLAB_ORIGIN } catch { return false }
+  try {
+    const u = new URL(url)
+    return gitlabEnabled && (u.origin === GITLAB_ORIGIN || pagesArtifactApi(u) !== undefined)
+  } catch { return false }
 }
 
 /**
  * Adresse à télécharger et en-têtes à joindre. Un lien « fichier brut » de GitLab (…/-/raw/<ref>/<chemin>) passe par l'API
- * (repository/files/…/raw), qui accepte le jeton et autorise le CORS (même sans connexion, pour un projet public) ; le jeton n'est joint qu'au GitLab configuré.
+ * (repository/files/…/raw), qui accepte  le jeton et autorise le CORS (même sans connexion, pour un projet public) ; le jeton n'est joint qu'au GitLab configuré.
  */
 export function gitlabRequest(url: string): { url: string; headers: Record<string, string> } {
   if (!isGitlabUrl(url)) return { url, headers: {} }
   const token = gitlabToken()
   const u = new URL(url)
+  const artifact = pagesArtifactApi(u)
+  if (artifact) return { url: artifact, headers: token ? { Authorization: `Bearer ${token}` } : {} }
+  // Lien d'API dont les « %2F » ont été décodés (le paramètre ?url= les décode) : on remet le chemin du projet (et du fichier) en forme.
+  const api = /^(.*?\/api\/v4\/projects\/)(.+?)\/((?:repository\/files\/)(.+)\/raw|jobs\/\d+\/artifacts\/.+|repository\/.*|jobs|pipelines.*|merge_requests.*)$/.exec(u.pathname)
+  if (api && api[2].includes('/')) {
+    const rest = api[4] === undefined ? api[3] : `repository/files/${encodeURIComponent(api[4])}/raw`
+    return { url: `${u.origin}${api[1]}${encodeURIComponent(decodeURIComponent(api[2]))}/${rest}${u.search}`, headers: token ? { Authorization: `Bearer ${token}` } : {} }
+  }
   const m = /^(.*?)\/([^/].*?)\/-\/(?:raw|blob)\/([^/]+)\/(.+)$/.exec(decodeURIComponent(u.pathname))
   const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {}
   if (!m) return { url, headers }
