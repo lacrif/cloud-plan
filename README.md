@@ -48,7 +48,7 @@ change (Vercel, Docker Hub). Pour l'activer :
      GitLab Pages. Elles l'emportent sur `.env.local`.
 3. Le menu affiche alors « Sign in with GitLab ». Un lien `?url=` vers ce GitLab (API, ou lien « fichier brut »
    `…/-/raw/<branche>/<fichier>`, ou artefact de job servi par GitLab Pages
-   `https://<groupe>.pages.<hôte GitLab>/-/<projet>/-/jobs/<id>/artifacts/<fichier>`, tous deux convertis en appel d'API)
+   `https://<groupe racine>.pages.<hôte GitLab>/-/<projet sans le groupe racine>/-/jobs/<id>/artifacts/<fichier>`, tous deux convertis en appel d'API)
    est téléchargé avec le jeton ; si le chargement échoue, le message
    d'erreur propose de se connecter.
 
