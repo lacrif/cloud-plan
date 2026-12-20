@@ -13,10 +13,11 @@ l'état avant → après. Les entrées acceptées :
 
 - le JSON d'`az deployment group what-if -o json` (format : [src/types.ts](src/types.ts)) ;
 - un plan Terraform, via `terraform show -json plan.tfplan` (ou `terragrunt show -json`), converti au format
-  du what-if ([src/lib/terraform.ts](src/lib/terraform.ts)).
+  du what-if ([src/lib/terraform.ts](src/lib/terraform.ts)). Les ressources Azure et AWS (`aws_*`) ont leur icône
+  ([src/components/ResourceIcon.tsx](src/components/ResourceIcon.tsx)).
 
 Le JSON se colle, se téléverse ou se charge par lien depuis la page `#/upload`, où le bouton « Demo » charge
-[un exemple](sample/terraform-plan.json). Les valeurs sensibles doivent déjà être masquées : les attributs `sensitive`
+[un exemple](sample/terraform-plan.json) (ou [un plan AWS](sample/terraform-plan-aws.json)). Les valeurs sensibles doivent déjà être masquées : les attributs `sensitive`
 s'affichent `(sensitive)`, les valeurs inconnues `(known after apply)`, et une ressource détruite puis recréée apparaît
 « Modified » avec une ligne `(replacement)`.
 
