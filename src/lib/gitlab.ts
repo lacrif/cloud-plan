@@ -114,7 +114,7 @@ export function isGitlabUrl(url: string): boolean {
 
 /**
  * Adresse à télécharger et en-têtes à joindre. Un lien « fichier brut » de GitLab (…/-/raw/<ref>/<chemin>) passe par l'API
- * (repository/files/…/raw), qui accepte le jeton et autorise le CORS (même sans connexion, pour un projet public) ; le jeton n'est joint qu'au GitLab configuré.
+ * (repository/files/…/raw), qui accepte  le jeton et autorise le CORS (même sans connexion, pour un projet public) ; le jeton n'est joint qu'au GitLab configuré.
  */
 export function gitlabRequest(url: string): { url: string; headers: Record<string, string> } {
   if (!isGitlabUrl(url)) return { url, headers: {} }
@@ -122,6 +122,12 @@ export function gitlabRequest(url: string): { url: string; headers: Record<strin
   const u = new URL(url)
   const artifact = pagesArtifactApi(u)
   if (artifact) return { url: artifact, headers: token ? { Authorization: `Bearer ${token}` } : {} }
+  // Lien d'API dont les « %2F » ont été décodés (le paramètre ?url= les décode) : on remet le chemin du projet (et du fichier) en forme.
+  const api = /^(.*?\/api\/v4\/projects\/)(.+?)\/((?:repository\/files\/)(.+)\/raw|jobs\/\d+\/artifacts\/.+|repository\/.*|jobs|pipelines.*|merge_requests.*)$/.exec(u.pathname)
+  if (api && api[2].includes('/')) {
+    const rest = api[4] === undefined ? api[3] : `repository/files/${encodeURIComponent(api[4])}/raw`
+    return { url: `${u.origin}${api[1]}${encodeURIComponent(decodeURIComponent(api[2]))}/${rest}${u.search}`, headers: token ? { Authorization: `Bearer ${token}` } : {} }
+  }
   const m = /^(.*?)\/([^/].*?)\/-\/(?:raw|blob)\/([^/]+)\/(.+)$/.exec(decodeURIComponent(u.pathname))
   const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {}
   if (!m) return { url, headers }
